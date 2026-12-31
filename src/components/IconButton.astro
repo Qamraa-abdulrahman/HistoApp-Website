@@ -1,0 +1,59 @@
+---
+import Icon from './Icon.astro';
+interface Props {
+  icon: string;
+  label: string;
+  /** outline: 38px timeline control. solid: 48px testimonial chevron. */
+  variant?: 'outline' | 'solid';
+  [attr: string]: unknown;
+}
+const { icon, label, variant = 'outline', ...rest } = Astro.props;
+---
+<button type="button" class:list={['icon-button', `icon-button--${variant}`]} aria-label={label} {...rest}>
+  <Icon name={icon} size={variant === 'solid' ? 36 : undefined} /><slot />
+</button>
+<style is:global>
+  .icon-button {
+    position: relative;
+    display: grid;
+    place-items: center;
+    flex: none;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    cursor: pointer;
+  }
+  .icon-button--outline {
+    width: 38px;
+    height: 38px;
+    border: 1px solid var(--border-default);
+    background: var(--background-page);
+    color: var(--text-brand);
+    transition: background-color var(--duration-fast), border-color var(--duration-fast);
+  }
+  /* Extends the touch target to 48px without changing the drawn size. */
+  .icon-button--outline::after {
+    content: '';
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+  }
+  .icon-button--outline:hover {
+    border-color: var(--border-brand);
+    background: var(--action-secondary-background-hover);
+  }
+  .icon-button--solid {
+    width: 48px;
+    height: 48px;
+    background: var(--action-primary-background);
+    color: var(--icon-inverse);
+    transition: background-color var(--duration-fast);
+  }
+  .icon-button--solid:hover:not([aria-disabled='true']) {
+    background: var(--action-primary-background-hover);
+  }
+  .icon-button[aria-disabled='true'] {
+    cursor: default;
+  }
+</style>

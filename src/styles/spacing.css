@@ -1,0 +1,60 @@
+/* Figma collection "04 — Spacing", plus the layout measurements of the updated
+   Home frame (481:2842), which is the visual reference for every page. */
+:root {
+  --spacing-2xs: 4px;
+  --spacing-xs: 8px;
+  --spacing-sm: 12px;
+  --spacing-s: 16px;
+  --spacing-m: 24px;
+  --spacing-l: 32px;
+  --spacing-xl: 40px;
+  --spacing-2xl: 48px;
+  --spacing-3xl: 64px;
+  --spacing-4xl: 80px;
+  --spacing-section: 96px;
+  --spacing-hero: 120px;
+  --spacing-section-large: 144px; /* between the sections of the AI page; not a Figma variable */
+
+  --radius-8: 8px;
+  --radius-12: 12px;
+  --radius-16: 16px; /* large media and the CTA band on Home; not a Figma variable */
+  --radius-20: 20px;
+  --radius-full: 100px;
+
+  --icon-small: 16px;
+  --icon-medium: 20px;
+  --icon-large: 24px;
+  --icon-xl: 32px;
+  --heading-gap: var(--spacing-s); /* heading to its description, everywhere */
+  --header-height: 80px;
+  --button-height: 48px;
+  --field-height: 60px; /* contact frame 495:2902 */
+
+  /* Layout. 1128px content column and 1248px header/footer column at 1440px. */
+  --container: 1128px;
+  --container-wide: 1248px;
+  --gutter: 24px; /* sizing/Grid/Desktop/Gutter */
+  --margin: 40px; /* sizing/Grid/Desktop/Min margin */
+  --page-gap: var(--spacing-section); /* vertical gap between sections on every page */
+
+  --ease-smart: cubic-bezier(0.42, 0, 0.58, 1);
+  --duration-smart: 650ms;
+  --duration-fast: 180ms;
+}
+
+@media (max-width: 1023.98px) {
+  :root {
+    --gutter: 20px; /* sizing/Grid/Tablet/Gutter */
+    --margin: 32px; /* sizing/Grid/Tablet/Margin */
+    --header-height: 72px;
+    --page-gap: var(--spacing-3xl);
+  }
+}
+
+@media (max-width: 767.98px) {
+  :root {
+    --gutter: 16px; /* sizing/Grid/Mobile/Gutter */
+    --margin: 20px; /* sizing/Grid/Mobile/Margin */
+    --page-gap: var(--spacing-2xl);
+  }
+}

@@ -1,0 +1,15 @@
+---
+import Icon from './Icon.astro';
+interface Props {
+  to?: string;
+  variant?: 'primary' | 'secondary' | 'text';
+  arrow?: boolean;
+  type?: 'button' | 'submit';
+  [attr: string]: unknown;
+}
+const { to, variant = 'primary', arrow = false, type = 'button', ...rest } = Astro.props;
+const Tag = to ? 'a' : 'button';
+---
+<Tag class:list={['button', `button--${variant}`, 'text-button']} href={to} type={to ? undefined : type} {...rest}>
+  <slot />{arrow && <span class="button__arrow"><Icon name="arrow" /></span>}
+</Tag>

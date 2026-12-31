@@ -1,0 +1,41 @@
+---
+import Eyebrow from './Eyebrow.astro';
+interface Props {
+  title: string;
+  eyebrow?: string;
+  lead?: string | string[];
+  align?: 'start' | 'center';
+  as?: 'h1' | 'h2';
+  /** Visual size, independent of the heading level. */
+  size?: 'h1' | 'h2';
+  id?: string;
+  /** Maximum lead width in px, from Figma. */
+  leadWidth?: number;
+  eyebrowGap?: number;
+}
+const { title, eyebrow, lead, align = 'start', as: Tag = 'h2', size = 'h2', id, leadWidth, eyebrowGap = 16 } = Astro.props;
+const paragraphs = lead ? [lead].flat() : [];
+---
+<div class:list={['section-heading', `section-heading--${align}`]} style={`--eyebrow-gap: ${eyebrowGap}px`}>
+  {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
+  <Tag id={id} class={`heading text-${size}`}><Fragment set:html={title} /></Tag>
+  {paragraphs.length > 0 && (
+    <div class="section-heading__lead copy text-lead" style={{ maxWidth: leadWidth && `${leadWidth}px` }}>
+      {paragraphs.map((p) => <p>{p}</p>)}
+    </div>
+  )}
+</div>
+<style>
+  .section-heading__lead {
+    margin-top: var(--heading-gap);
+  }
+  .section-heading--center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .section-heading :global(.eyebrow) {
+    margin-bottom: var(--eyebrow-gap);
+  }
+</style>

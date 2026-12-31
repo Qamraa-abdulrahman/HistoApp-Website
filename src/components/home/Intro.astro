@@ -1,0 +1,76 @@
+---
+import { useI18n } from '../../i18n';
+const t = useI18n(Astro).t.home.intro;
+---
+<section class="container intro">
+  <div>
+    <h2 class="heading text-h2">{t.title}</h2>
+    <p class="copy text-lead">{t.lead[0]}<br />{t.lead[1]}</p>
+  </div>
+  <ul class="intro__tags text-caption">
+    {t.tags.map((tag) => <li class="tag tag--large">{tag}</li>)}
+  </ul>
+  <dl class="intro__stats">
+    {t.stats.map((s) => (
+      <div class="intro__stat">
+        <dt class="text-lead">{s.label}</dt>
+        <dd class="text-h2"><bdi dir="ltr">{s.value}</bdi></dd>
+      </div>
+    ))}
+  </dl>
+</section>
+<style>
+  .intro {
+    display: grid;
+    gap: 44px;
+  }
+  h2 {
+    max-width: 943px;
+  }
+  p {
+    margin-top: var(--heading-gap);
+  }
+  .intro__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 21px;
+  }
+  .intro__stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 26px;
+    padding-block: var(--spacing-m) 38px;
+  }
+  .intro__stat {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    gap: var(--spacing-s);
+    border-inline-start: 4px solid var(--border-brand);
+    text-align: center;
+  }
+  dt {
+    color: var(--text-secondary);
+  }
+  dd {
+    unicode-bidi: isolate;
+    color: var(--text-brand);
+  }
+  @media (max-width: 767.98px) {
+    .intro {
+      gap: var(--spacing-l);
+    }
+    .intro__tags {
+      gap: var(--spacing-xs);
+    }
+    .intro__stats {
+      grid-template-columns: 1fr;
+      padding-block: 0;
+    }
+    .intro__stat {
+      gap: var(--spacing-xs);
+      padding-inline-start: var(--spacing-m);
+      text-align: start;
+    }
+  }
+</style>

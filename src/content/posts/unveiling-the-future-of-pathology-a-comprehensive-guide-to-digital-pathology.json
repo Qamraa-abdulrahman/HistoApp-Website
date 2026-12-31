@@ -1,0 +1,32 @@
+{
+  "title": {
+    "en": "HistoApp signed a cooperation agreement",
+    "ar": "HistoApp توقّع اتفاقية تعاون"
+  },
+  "type": "news",
+  "date": "2024-07-10",
+  "author": null,
+  "sourceUrl": "https://histo-app.com/unveiling-the-future-of-pathology-a-comprehensive-guide-to-digital-pathology/",
+  "image": "blog-lean-seminar.png",
+  "imageAlt": {
+    "en": "HistoApp and Lean representatives holding a signed agreement",
+    "ar": "ممثلو HistoApp ولين يحملون اتفاقية موقّعة"
+  },
+  "blocks": [
+    {
+      "t": "p",
+      "en": "HistoApp’s recent cooperation agreement with Lean in the field of digital pathology marks a significant step forward in their collaborative efforts. The signing ceremony took place at the prestigious World Health Exhibition and was attended by esteemed guests, including Assistant Minister of Health, Dr. Mohammed bin Khalid Al-Abd Al-Aali.",
+      "ar": "تمثل اتفاقية التعاون الأخيرة بين HistoApp ولين في مجال علم الأمراض الرقمي خطوة مهمة إلى الأمام في جهودهما المشتركة. وأقيمت مراسم التوقيع في ملتقى الصحة العالمي المرموق بحضور ضيوف كرام، منهم مساعد وزير الصحة الدكتور محمد بن خالد العبدالعالي."
+    },
+    {
+      "t": "p",
+      "en": "The World Health Exhibition provided an ideal platform for this momentous agreement. The event attracts healthcare professionals, industry leaders, and policymakers from around the world, creating an atmosphere of innovation and collaboration.",
+      "ar": "وفر ملتقى الصحة العالمي منصة مثالية لهذه الاتفاقية المهمة. ويستقطب الملتقى ممارسين صحيين وقادة القطاع وصناع السياسات من أنحاء العالم، مما يخلق أجواء من الابتكار والتعاون."
+    },
+    {
+      "t": "p",
+      "en": "With the signing of this cooperation agreement, HistoApp and Lean are poised to make significant advancements in the field of digital pathology. Together, they will work towards improving healthcare outcomes, driving innovation, and contributing to the advancement of medical science.",
+      "ar": "بتوقيع اتفاقية التعاون هذه، تستعد HistoApp ولين لتحقيق تقدم كبير في مجال علم الأمراض الرقمي. وسيعملان معًا على تحسين نتائج الرعاية الصحية ودفع الابتكار والإسهام في تقدم العلوم الطبية."
+    }
+  ]
+}

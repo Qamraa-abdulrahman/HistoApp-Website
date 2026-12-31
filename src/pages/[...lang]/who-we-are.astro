@@ -1,0 +1,158 @@
+---
+import Base from '../../layouts/Base.astro';
+import AboutHero from '../../components/about/AboutHero.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import CtaSection from '../../components/CtaSection.astro';
+import { languagePaths, useI18n } from '../../i18n';
+export const getStaticPaths = languagePaths;
+const { t } = useI18n(Astro);
+const { story, direction, approach, cta } = t.about;
+---
+<Base title={t.meta.about.title} description={t.meta.about.description} hero>
+  <AboutHero />
+
+  <section class="about-section story">
+    <div class="container narrow">
+      <SectionHeading
+        align="center"
+        eyebrow={story.eyebrow}
+        title={story.title}
+        lead={story.lead}
+      />
+    </div>
+  </section>
+
+  <section class="about-section direction">
+    <div class="container narrow">
+    <SectionHeading align="center" eyebrow={direction.eyebrow} title={direction.title} />
+    <dl>
+      {direction.items.map((d) => (
+        <div>
+          <dt class="heading text-h4">{d.title}</dt>
+          <dd class="copy text-lead">{d.text}</dd>
+        </div>
+      ))}
+    </dl>
+    </div>
+  </section>
+
+  <section class="about-section approach">
+    <div class="container">
+      <SectionHeading
+        align="center"
+        eyebrow={approach.eyebrow}
+        title={approach.title}
+        lead={approach.lead}
+        leadWidth={907}
+      />
+      <ul>
+        {approach.items.map((p) => (
+          <li>
+            <h3 class="heading text-h4">{p.title}</h3>
+            <p class="copy text-small">{p.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <CtaSection
+    eyebrow={cta.eyebrow}
+    title={cta.title}
+    lead={cta.lead}
+    width={1128}
+  />
+</Base>
+<style>
+  .narrow {
+    max-width: calc(1056px + 2 * var(--margin));
+  }
+  /* Colours and measurements of frame 481:3636. */
+  .about-section {
+    --text-primary: var(--about-heading);
+    --text-secondary: var(--about-copy);
+    --text-brand: var(--about-eyebrow);
+    --border-default: var(--about-divider);
+    --heading-gap: var(--spacing-m);
+  }
+  .about-section :global(.eyebrow) {
+    padding-block: 7px;
+  }
+  .story {
+    padding-block: 33.5px 97.5px;
+  }
+  .direction {
+    padding-block: 51.5px;
+    background: var(--background-canvas);
+  }
+  dl {
+    display: grid;
+    gap: var(--spacing-l);
+    margin-top: var(--spacing-l);
+  }
+  dl > div {
+    display: grid;
+    grid-template-columns: 204px 820px;
+    gap: var(--spacing-l);
+    padding-block: var(--spacing-l) calc(var(--spacing-l) - 1px);
+    border-bottom: 1px solid var(--border-default);
+  }
+  .approach {
+    padding-block: var(--spacing-3xl);
+  }
+  .approach ul {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--spacing-l);
+    margin-top: var(--spacing-3xl);
+    margin-inline-end: -12px;
+  }
+  /* Headings and descriptions share two rows, so the tallest heading sets the space for its row. */
+  .approach li {
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+    row-gap: var(--spacing-s);
+    align-items: start;
+    padding: var(--spacing-m) var(--spacing-s);
+  }
+  @media (max-width: 1199.98px) {
+    dl > div {
+      grid-template-columns: 160px 1fr;
+    }
+    .approach ul {
+      grid-template-columns: repeat(2, 1fr);
+      margin-inline-end: 0;
+    }
+  }
+  @media (max-width: 1023.98px) {
+    .story,
+    .approach {
+      padding-block: 0;
+    }
+    .direction {
+      padding-block: var(--spacing-2xl);
+    }
+  }
+  @media (max-width: 767.98px) {
+    dl {
+      gap: 0;
+      margin-top: var(--spacing-s);
+    }
+    dl > div {
+      grid-template-columns: 1fr;
+      gap: var(--spacing-xs);
+      padding-block: var(--spacing-m);
+    }
+    .approach ul {
+      grid-template-columns: 1fr;
+      gap: var(--spacing-l);
+      margin-top: var(--spacing-l);
+    }
+    .approach li {
+      grid-row: auto;
+      grid-template-rows: auto;
+      padding: 0;
+    }
+  }
+</style>

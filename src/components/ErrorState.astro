@@ -1,0 +1,102 @@
+---
+import Button from './Button.astro';
+import { routes } from '../config/site';
+import { useI18n } from '../i18n';
+const { t, href } = useI18n(Astro);
+/** Figma confetti: [frame x, frame y, rotation (counter-clockwise), opacity]. */
+const confetti = [
+  [449.2, 443.8, 172.9, 0.624], [472.7, 626.3, -115.1, 0.083], [250.9, 378.1, 141.5, 0.496], [122, 423.8, 18.3, 0.448],
+  [132.2, 668.5, 145.5, 0.583], [323.8, 612.7, 131.8, 0.076], [1234, 168.4, 31.9, 0.218], [1353.2, 406, -34, 0.386],
+  [1266.7, 431.3, -115.1, 0.872], [1190.5, 563, -120.2, 0.231], [1342.7, 618.5, 126.3, 0.903], [1336, 56.6, 8.1, 0.735],
+  [1306, 289.1, 59.3, 0.61], [176.8, 155, -166.8, 0.147], [756, 529, 0, 0.5], [559, 498.8, 12.7, 0.982],
+  [416.6, 87.9, -108.5, 0.896], [197, 275.3, 73, 0.201], [1130.1, 22, -60.8, 0.212], [756, 113.6, 33.5, 0.6],
+];
+---
+<section class="error-state">
+  <div class="error-state__confetti" aria-hidden="true">
+    <span class="is-purple is-behind-text" style="--x:688;top:19.6%;opacity:0.26;transform:rotate(-9.6deg)" />
+    {confetti.map(([x, y, r, o]) => <span class:list={{ 'is-behind-text': (y > 110 && y < 560) || (x > 240 && x < 1100 && y > 110) }} style={`--x:${x};top:${(y / 675) * 100}%;opacity:${o};transform:rotate(${-r}deg)`} />)}
+  </div>
+  <div class="error-state__text">
+    <p class="error-state__code text-h1">404</p>
+    <h1 class="heading text-h2">{t.notFound.title}</h1>
+    <p class="copy text-lead">{t.notFound.text[0]} <br class="wide-only" />{t.notFound.text[1]}</p>
+    <Button to={href(routes.home)}>{t.notFound.home}</Button>
+  </div>
+</section>
+<style>
+  .error-state {
+    position: relative;
+    width: 100%;
+    max-width: 1440px;
+    height: 675px;
+    margin-inline: auto;
+    overflow: hidden;
+  }
+  .error-state__confetti {
+    position: absolute;
+    inset: 0;
+  }
+  .error-state__confetti span {
+    position: absolute;
+    left: calc(var(--x) / 1440 * 100%);
+    width: 53.7px;
+    height: 59.6px;
+    transform-origin: 0 0;
+  }
+  .error-state__confetti span::before {
+    content: '';
+    position: absolute;
+    inset: 25%;
+    width: 23.8px;
+    height: 29.8px;
+    background: var(--background-accent);
+  }
+  .error-state__confetti .is-purple::before {
+    background: var(--background-brand);
+  }
+  .error-state__text {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 139px var(--margin) 0;
+    text-align: center;
+  }
+  .error-state__code {
+    color: var(--text-brand);
+  }
+  h1 {
+    margin-top: var(--spacing-m);
+  }
+  .copy {
+    margin-block: var(--heading-gap) var(--spacing-3xl);
+  }
+  @media (min-width: 1200px) {
+    /* The text block sits right of centre in the approved frame. */
+    :global([dir='ltr']) .error-state__text {
+      translate: 26px;
+    }
+  }
+  @media (max-width: 767.98px) {
+    .error-state {
+      height: auto;
+      padding-bottom: 120px;
+    }
+    .error-state__text {
+      padding-top: 88px;
+    }
+    .is-behind-text {
+      display: none;
+    }
+    .wide-only {
+      display: none;
+    }
+    h1 {
+      margin-top: var(--spacing-s);
+    }
+    .copy {
+      margin-block: var(--heading-gap) var(--spacing-xl);
+    }
+  }
+</style>

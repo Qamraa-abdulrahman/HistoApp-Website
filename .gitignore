@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+!.env.example
+qa-output/
+'npublic/assets/histoapp-journey.mp4

@@ -1,0 +1,53 @@
+---
+import SectionHeading from '../SectionHeading.astro';
+import FeatureCard from '../FeatureCard.astro';
+import { useI18n } from '../../i18n';
+const t = useI18n(Astro).t.home.capabilities;
+const icons = ['workflow', 'microscope', 'newspaper', 'share', 'sparkles', 'dashboard'];
+---
+<section class="container capabilities" id="platform">
+  <SectionHeading
+    align="center"
+    eyebrow={t.eyebrow}
+    title={t.title}
+    lead={t.lead}
+    leadWidth={936}
+    eyebrowGap={17}
+  />
+  <ul class="capabilities__grid">
+    {t.items.map((c, i) => <li><FeatureCard {...c} icon={icons[i]} boxed /></li>)}
+  </ul>
+</section>
+<style>
+  .capabilities {
+    padding-top: 64px;
+  }
+  .capabilities__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-rows: 1fr;
+    gap: var(--spacing-2xl) var(--gutter);
+    padding-block: 72px 99px;
+  }
+  @media (min-width: 1200px) {
+    .capabilities__grid {
+      grid-auto-rows: minmax(455px, 1fr);
+    }
+  }
+  @media (max-width: 1023.98px) {
+    .capabilities {
+      padding-top: 0;
+    }
+    .capabilities__grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--gutter);
+      padding-block: var(--spacing-xl) 0;
+    }
+  }
+  @media (max-width: 639.98px) {
+    .capabilities__grid {
+      grid-template-columns: 1fr;
+      grid-auto-rows: auto;
+    }
+  }
+</style>

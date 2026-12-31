@@ -1,0 +1,64 @@
+---
+import { Image } from 'astro:assets';
+import workstation from '../assets/images/contact-workstation.png';
+import workstationAlt from '../assets/images/contact-workstation-alt.png';
+import ContactForm from './ContactForm.astro';
+import { useI18n } from '../i18n';
+interface Props { layout?: 'stacked' | 'compact' }
+const { layout = 'stacked' } = Astro.props;
+const { t } = useI18n(Astro);
+const image = layout === 'stacked' ? workstation : workstationAlt;
+---
+<section class:list={['contact-section', `contact-section--${layout}`]}>
+  <Image class="contact-section__image" src={image} alt={t.contact.imageAlt} widths={[611, 960, 1448]} sizes="(min-width: 1024px) 611px, 92vw" loading="eager" />
+  <div class="contact-section__form"><ContactForm {layout} /></div>
+</section>
+<style>
+  .contact-section {
+    display: grid;
+    align-items: start;
+    width: 100%;
+    background: var(--background-page);
+  }
+  .contact-section__image {
+    width: 100%;
+    border-radius: var(--radius-16);
+    object-fit: cover;
+    object-position: right;
+  }
+  .contact-section--stacked {
+    grid-template-columns: 549px 482px;
+    justify-content: center;
+    column-gap: 94px;
+    padding-inline: var(--margin);
+  }
+  .contact-section--stacked .contact-section__image {
+    height: 460px;
+  }
+  .contact-section--compact {
+    grid-template-columns: calc(50% - 109px) 550px;
+    column-gap: 122px;
+  }
+  .contact-section--compact .contact-section__image {
+    height: 487px;
+  }
+  @media (max-width: 1199.98px) {
+    .contact-section--stacked,
+    .contact-section--compact {
+      grid-template-columns: 1fr 1fr;
+      column-gap: var(--spacing-2xl);
+      padding-inline: var(--margin);
+    }
+  }
+  @media (max-width: 1023.98px) {
+    .contact-section--stacked,
+    .contact-section--compact {
+      grid-template-columns: 1fr;
+      row-gap: var(--spacing-l);
+    }
+    .contact-section .contact-section__image {
+      height: auto;
+      aspect-ratio: 549 / 400;
+    }
+  }
+</style>

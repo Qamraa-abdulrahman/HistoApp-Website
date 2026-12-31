@@ -1,0 +1,290 @@
+{
+  "title": {
+    "en": "Protecting Yourself from the Beginning Stages of Skin Cancer",
+    "ar": "احمِ نفسك من المراحل الأولى لسرطان الجلد"
+  },
+  "type": "article",
+  "date": "2025-04-07",
+  "author": null,
+  "sourceUrl": "https://histo-app.com/articles/beginning-stages-of-skin-cancer/",
+  "image": "beginning-stages-of-skin-cancer.webp",
+  "imageAlt": {
+    "en": "Person scratching reddened skin on the arm",
+    "ar": "شخص يحك جلدًا محمرًا على ذراعه"
+  },
+  "artStart": 0.45,
+  "blocks": [
+    {
+      "t": "p",
+      "en": "Skin cancer is the 17th most common cancer globally, and its incidence is rising due to factors like increased sun exposure and tanning bed use. However, when detected in the beginning stages of skin cancer, it is highly treatable.",
+      "ar": "يأتي سرطان الجلد في المرتبة السابعة عشرة بين أكثر أنواع السرطان شيوعًا في العالم، وتتزايد حالات الإصابة به بسبب عوامل مثل زيادة التعرض للشمس واستخدام أجهزة التسمير. إلا أنه قابل للعلاج بدرجة كبيرة عند اكتشافه في مراحله الأولى."
+    },
+    {
+      "t": "p",
+      "en": "Early detection of skin cancer gives you the greatest chance to protect yourself from the beginning stages of skin cancer and ensure successful skin cancer treatment.",
+      "ar": "يمنحك الاكتشاف المبكر لسرطان الجلد أكبر فرصة لحماية نفسك في المراحل الأولى من المرض وضمان نجاح العلاج."
+    },
+    {
+      "t": "p",
+      "en": "In this blog, let’s explore what skin cancer is, its types, skin cancer symptoms, and how digital pathology is transforming diagnosis in the digital age.",
+      "ar": "نستعرض في هذه المدونة ماهية سرطان الجلد وأنواعه وأعراضه، وكيف يُحدث علم الأمراض الرقمي تحولًا في التشخيص في العصر الرقمي."
+    },
+    {
+      "t": "h2",
+      "en": "What is skin cancer?",
+      "ar": "ما هو سرطان الجلد؟"
+    },
+    {
+      "t": "p",
+      "en": "Skin cancer develops when abnormal skin cells grow uncontrollably, primarily due to exposure to ultraviolet (UV) radiation from the sun.",
+      "ar": "يتطور سرطان الجلد عندما تنمو خلايا جلدية غير طبيعية بشكل خارج عن السيطرة، ويرجع ذلك أساسًا إلى التعرض للأشعة فوق البنفسجية (UV) الصادرة عن الشمس."
+    },
+    {
+      "t": "p",
+      "en": "There Are Three Main Types of Skin Cancer on the Face:",
+      "ar": "هناك ثلاثة أنواع رئيسية لسرطان الجلد في الوجه:"
+    },
+    {
+      "t": "h3",
+      "en": "Basal Cell Carcinoma (BCC)",
+      "ar": "سرطان الخلايا القاعدية (BCC)"
+    },
+    {
+      "t": "p",
+      "en": "Basal cell carcinoma (BCC) is one of the most common skin cancer types that often develops on areas of skin exposed to the sun. It often appears as a pearly or waxy bump on the face, like skin cancer on the nose, ears, or neck.",
+      "ar": "سرطان الخلايا القاعدية (BCC) من أكثر أنواع سرطان الجلد شيوعًا، ويظهر غالبًا في مناطق الجلد المعرضة للشمس. وكثيرًا ما يبدو على شكل نتوء لؤلؤي أو شمعي على الوجه، مثل سرطان الجلد على الأنف أو الأذنين أو الرقبة."
+    },
+    {
+      "t": "p",
+      "en": "It’s very rare for basal cell cancer to spread to other parts of the body, but it can become locally invasive, grow wide and deep into the skin and destroy skin, tissue and bone when treatment is inadequate or delayed",
+      "ar": "من النادر جدًا أن ينتشر سرطان الخلايا القاعدية إلى أجزاء أخرى من الجسم، لكنه قد يغزو الأنسجة المجاورة وينمو على نطاق واسع وعميق في الجلد، ويتلف الجلد والأنسجة والعظام إذا كان العلاج غير كافٍ أو متأخرًا."
+    },
+    {
+      "t": "h3",
+      "en": "Squamous Cell Carcinoma (SCC)",
+      "ar": "سرطان الخلايا الحرشفية (SCC)"
+    },
+    {
+      "t": "p",
+      "en": "Squamous cell carcinoma (SCC) is the second most common type of skin cancer, marked by the abnormal and accelerated growth of squamous cells.",
+      "ar": "سرطان الخلايا الحرشفية (SCC) هو ثاني أكثر أنواع سرطان الجلد شيوعًا، ويتميز بنمو غير طبيعي ومتسارع للخلايا الحرشفية."
+    },
+    {
+      "t": "p",
+      "en": "The first sign of a Squamous Cell Carcinoma is often a thickened, red, scaly spot on your skin that doesn’t heal. You can most likely find it on the back of your hands, forearms, legs, scalp, ears or lips. It is usually not life-threatening but can spread to other areas if not treated early.",
+      "ar": "غالبًا ما تكون العلامة الأولى لسرطان الخلايا الحرشفية بقعة سميكة حمراء متقشرة على الجلد لا تلتئم. ويظهر في الغالب على ظهر اليدين أو الساعدين أو الساقين أو فروة الرأس أو الأذنين أو الشفتين. وعادةً لا يهدد الحياة، لكنه قد ينتشر إلى مناطق أخرى إن لم يُعالج مبكرًا."
+    },
+    {
+      "t": "h3",
+      "en": "Melanoma",
+      "ar": "الميلانوما"
+    },
+    {
+      "t": "p",
+      "en": "Melanoma is a type of skin cancer that develops when melanocytes, the cells that give the skin its tan or brown colour, start to grow uncontrollably. It is known as one of the most dangerous skin cancer types. It also has an important warning sign, such as the development of skin cancer moles or the appearance of new dark spots on the skin.",
+      "ar": "الميلانوما نوع من سرطان الجلد يتطور عندما تبدأ الخلايا الصباغية، وهي الخلايا التي تمنح الجلد لونه الأسمر أو البني، بالنمو بشكل خارج عن السيطرة. وتُعرف بأنها من أخطر أنواع سرطان الجلد. ومن علاماتها التحذيرية المهمة ظهور شامات سرطانية أو بقع داكنة جديدة على الجلد."
+    },
+    {
+      "t": "p",
+      "en": "While Melanoma is a serious skin cancer as it can spread quickly to other organs, it’s highly curable if caught early.",
+      "ar": "رغم أن الميلانوما سرطان جلدي خطير لأنها قد تنتشر بسرعة إلى أعضاء أخرى، فإنها قابلة للشفاء بدرجة كبيرة إذا اكتُشفت مبكرًا."
+    },
+    {
+      "t": "img",
+      "src": "considered-early-detection-of-skin-cancer.webp"
+    },
+    {
+      "t": "h2",
+      "en": "What is Considered Early Detection of Skin Cancer?",
+      "ar": "ما المقصود بالاكتشاف المبكر لسرطان الجلد؟"
+    },
+    {
+      "t": "p",
+      "en": "According to the World Health Organization (WHO), early diagnosis of skin cancer focuses on identifying symptomatic patients as soon as possible so they will be more likely to have the best chance for successful treatment. When cancer care is delayed or difficult to access, survival rates decrease, treatment complications increase and healthcare costs rise.",
+      "ar": "وفقًا لمنظمة الصحة العالمية (WHO)، يركز التشخيص المبكر لسرطان الجلد على تحديد المرضى الذين تظهر عليهم الأعراض في أقرب وقت ممكن، بما يمنحهم أفضل فرصة لنجاح العلاج. وعندما تتأخر رعاية مرضى السرطان أو يصعب الوصول إليها، تنخفض معدلات البقاء على قيد الحياة، وتزداد مضاعفات العلاج، وترتفع تكاليف الرعاية الصحية."
+    },
+    {
+      "t": "p",
+      "en": "Early Detection of Skin Cancer improves cancer outcomes by facilitating care at the earliest possible stage, making it an important public health strategy in all contexts.",
+      "ar": "يحسّن الاكتشاف المبكر لسرطان الجلد نتائج المرض من خلال تقديم الرعاية في أبكر مرحلة ممكنة، مما يجعله استراتيجية مهمة للصحة العامة في جميع السياقات."
+    },
+    {
+      "t": "p",
+      "en": "Skin cancer is one of the most common types of cancer worldwide, but the good news is that when detected early, it is often highly treatable.",
+      "ar": "سرطان الجلد من أكثر أنواع السرطان شيوعًا في العالم، لكن الخبر الجيد أنه غالبًا ما يكون قابلًا للعلاج بدرجة كبيرة عند اكتشافه مبكرًا."
+    },
+    {
+      "t": "p",
+      "en": "It’s very well known that [the stages of skin cancer](https://histo-app.com/services/building-the-cancer-registry/) range from I (1) through IV (4). Fortunately, the lower the number, the less the cancer has spread.",
+      "ar": "من المعروف أن [مراحل سرطان الجلد](https://histo-app.com/services/building-the-cancer-registry/) تتدرج من الأولى (I) إلى الرابعة (IV). ولحسن الحظ، كلما انخفض الرقم كان انتشار السرطان أقل."
+    },
+    {
+      "t": "p",
+      "en": "That’s why a regular skin cancer check is one of the best ways to detect early stage skin cancer.",
+      "ar": "لهذا يُعد الفحص المنتظم للجلد من أفضل الطرق لاكتشاف سرطان الجلد في مراحله المبكرة."
+    },
+    {
+      "t": "img",
+      "src": "skin-cancer-symptoms.webp"
+    },
+    {
+      "t": "h2",
+      "en": "Skin Cancer Symptoms",
+      "ar": "أعراض سرطان الجلد"
+    },
+    {
+      "t": "p",
+      "en": "The most common warning sign of skin cancer is a change in your skin, typically appearing as a new growth or a change in an existing mole.",
+      "ar": "أكثر علامات التحذير شيوعًا لسرطان الجلد هي حدوث تغير في الجلد، ويظهر عادةً على شكل نمو جديد أو تغير في شامة موجودة."
+    },
+    {
+      "t": "p",
+      "en": "Skin Cancer Symptoms Could Be:",
+      "ar": "قد تشمل أعراض سرطان الجلد ما يلي:"
+    },
+    {
+      "t": "ul",
+      "items": [
+        {
+          "en": "A new mole or a mole that changes in size, shape, or colour, or that bleeds.",
+          "ar": "شامة جديدة، أو شامة يتغير حجمها أو شكلها أو لونها، أو شامة تنزف."
+        },
+        {
+          "en": "Basal cell carcinoma (BCC) usually appears as a pearly or waxy bump on your face, ears, or neck.",
+          "ar": "يظهر سرطان الخلايا القاعدية (BCC) عادةً على شكل نتوء لؤلؤي أو شمعي على الوجه أو الأذنين أو الرقبة."
+        },
+        {
+          "en": "A flat patch or bump that is pink, red, or brown.",
+          "ar": "بقعة مسطحة أو نتوء بلون وردي أو أحمر أو بني."
+        },
+        {
+          "en": "Areas on your skin that look like scars.",
+          "ar": "مناطق على الجلد تشبه الندوب."
+        },
+        {
+          "en": "Sores that appear crusty, have a depression in the middle or bleed frequently.",
+          "ar": "تقرحات تبدو متقشرة أو منخفضة في وسطها أو تنزف كثيرًا."
+        },
+        {
+          "en": "A wound or sore that won’t heal or one that heals but then returns.",
+          "ar": "جرح أو تقرح لا يلتئم، أو يلتئم ثم يعود."
+        },
+        {
+          "en": "A rough, scaly lesion that may itch, bleed, and become crusty.",
+          "ar": "آفة خشنة متقشرة قد تسبب حكة أو تنزف أو تغطيها قشرة."
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "en": "Skin cancers can look quite different from one person to another as they appear in many shapes and sizes, which makes them challenging to identify.",
+      "ar": "قد يختلف مظهر سرطان الجلد كثيرًا من شخص إلى آخر، إذ يظهر بأشكال وأحجام متعددة، مما يجعل التعرّف عليه صعبًا."
+    },
+    {
+      "t": "p",
+      "en": "While skin cancer pictures can help you learn what skin cancer can look like, getting to know your own skin and understanding what to look for can help you detect cancer early, when it’s easiest to cure.",
+      "ar": "قد تساعدك صور سرطان الجلد على معرفة شكله المحتمل، لكن معرفتك بجلدك وفهمك لما يجب البحث عنه يساعدانك على اكتشاف السرطان مبكرًا عندما يكون علاجه أسهل."
+    },
+    {
+      "t": "p",
+      "en": "That’s why patient needs to examine their skin once a month if they see something new, changing, or unusual. When they get it checked by a professional pathologist right away, they are more likely to find and treat skin cancer early and save their lives.",
+      "ar": "لذلك ينبغي للمريض أن يفحص جلده مرة كل شهر بحثًا عن أي شيء جديد أو متغير أو غير معتاد. وعندما يُفحص ذلك لدى أخصائي علم أمراض محترف فورًا، تزداد فرص اكتشاف سرطان الجلد وعلاجه مبكرًا وإنقاذ الحياة."
+    },
+    {
+      "t": "img",
+      "src": "how-histoapp-supports-early-skin-cancer-detection.webp"
+    },
+    {
+      "t": "h2",
+      "en": "How HistoApp Supports Early Skin Cancer Detection",
+      "ar": "كيف يدعم HistoApp الاكتشاف المبكر لسرطان الجلد"
+    },
+    {
+      "t": "p",
+      "en": "There’s no doubt that protecting yourself from the beginning stages of skin cancer is crucial for your health. By understanding the types of skin cancer, recognizing skin cancer symptoms, and performing regular self-examinations, you can catch early stage skin cancer before it becomes a serious problem.",
+      "ar": "لا شك أن حماية نفسك من المراحل الأولى لسرطان الجلد أمر بالغ الأهمية لصحتك. فمن خلال فهم أنواع سرطان الجلد والتعرّف على أعراضه وإجراء الفحص الذاتي بانتظام، يمكنك اكتشافه في مرحلة مبكرة قبل أن يصبح مشكلة خطيرة."
+    },
+    {
+      "t": "p",
+      "en": "Digital pathology is revolutionizing cancer diagnosis by using pathology software to analyze and store biopsy images electronically. Instead of relying on traditional microscope-based analysis, specialists can now use advanced pathology lab technologies for faster and more precise results.",
+      "ar": "يُحدث علم الأمراض الرقمي تحولًا في تشخيص السرطان باستخدام برمجيات تحلل صور الخزعات وتحفظها إلكترونيًا. وبدلًا من الاعتماد على التحليل التقليدي بالمجهر، أصبح بإمكان المختصين استخدام تقنيات مختبرية متقدمة للحصول على نتائج أسرع وأكثر دقة."
+    },
+    {
+      "t": "p",
+      "en": "And Here Comes HistoApp’s Part.",
+      "ar": "وهنا يأتي دور HistoApp."
+    },
+    {
+      "t": "p",
+      "en": "HistoApp is at the forefront of digital pathology, offering innovative solutions for cancer detection through a cutting-edge digital pathology online platform.",
+      "ar": "يأتي HistoApp في طليعة علم الأمراض الرقمي، ويقدم حلولًا مبتكرة لاكتشاف السرطان من خلال منصة رقمية متطورة عبر الإنترنت."
+    },
+    {
+      "t": "p",
+      "en": "By leveraging advanced pathology software and digital pathology tools, HistoApp provides a comprehensive platform for the early detection and diagnosis of skin cancer.",
+      "ar": "من خلال برمجيات علم الأمراض المتقدمة وأدواته الرقمية، يوفر HistoApp منصة شاملة للاكتشاف المبكر لسرطان الجلد وتشخيصه."
+    },
+    {
+      "t": "p",
+      "en": "Here is How HistoApp Can Help You Detect Skin Cancer Early",
+      "ar": "إليك كيف يساعدك HistoApp على اكتشاف سرطان الجلد مبكرًا"
+    },
+    {
+      "t": "h3",
+      "en": "High-Resolution Imaging",
+      "ar": "تصوير عالي الدقة"
+    },
+    {
+      "t": "p",
+      "en": "Whole slide scanners create detailed images of skin biopsies, allowing pathologists to examine tissue samples with more accuracy and precision.",
+      "ar": "تنشئ ماسحات الشرائح الكاملة صورًا مفصلة لخزعات الجلد، مما يتيح لأخصائيي علم الأمراض فحص عينات الأنسجة بدقة أكبر."
+    },
+    {
+      "t": "h3",
+      "en": "AI-Powered Analysis",
+      "ar": "تحليل مدعوم بالذكاء الاصطناعي"
+    },
+    {
+      "t": "p",
+      "en": "Advanced algorithms analyze skin cancer pictures and detect abnormalities that may be missed by the human eye.",
+      "ar": "تحلل الخوارزميات المتقدمة صور سرطان الجلد وتكتشف التغيرات غير الطبيعية التي قد لا تلاحظها العين البشرية."
+    },
+    {
+      "t": "h3",
+      "en": "Efficient Data Management",
+      "ar": "إدارة فعالة للبيانات"
+    },
+    {
+      "t": "p",
+      "en": "A professional Pathology Laboratory uses HistoApp’s platform to store and organize data, making it easier to track and analyze skin cancer cases.",
+      "ar": "يستخدم مختبر علم الأمراض المتخصص منصة HistoApp لحفظ البيانات وتنظيمها، مما يسهّل تتبع حالات سرطان الجلد وتحليلها."
+    },
+    {
+      "t": "h3",
+      "en": "Early Detection of Skin Cancer",
+      "ar": "الاكتشاف المبكر لسرطان الجلد"
+    },
+    {
+      "t": "p",
+      "en": "By identifying early stage skin cancer, HistoApp helps ensure timely treatment and better outcomes for patients.",
+      "ar": "من خلال تحديد سرطان الجلد في مرحلة مبكرة، يساعد HistoApp على ضمان العلاج في الوقت المناسب وتحقيق نتائج أفضل للمرضى."
+    },
+    {
+      "t": "more",
+      "items": [
+        {
+          "en": "[Cancer Therapy](/articles/artificial-intelligence-in-cancer-therapy/)",
+          "ar": "[علاج السرطان](/articles/artificial-intelligence-in-cancer-therapy/)"
+        },
+        {
+          "en": "[Digital Cancer](/articles/digital-cancer-support-benefits-oncology/)",
+          "ar": "[الدعم الرقمي لمرضى السرطان](/articles/digital-cancer-support-benefits-oncology/)"
+        },
+        {
+          "en": "[digital pathology](/#platform)",
+          "ar": "[علم الأمراض الرقمي](/#platform)"
+        }
+      ]
+    }
+  ]
+}

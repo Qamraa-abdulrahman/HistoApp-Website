@@ -1,0 +1,7 @@
+---
+// Earlier layout, Figma 481:3954. Kept for reference: noindex and not linked from the site.
+import ContactPage from "../../components/ContactPage.astro";
+import { languagePaths } from '../../i18n';
+export const getStaticPaths = languagePaths;
+---
+<ContactPage layout="stacked" preview />

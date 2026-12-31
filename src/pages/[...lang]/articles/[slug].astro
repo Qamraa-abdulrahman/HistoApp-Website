@@ -1,0 +1,84 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../../layouts/Base.astro';
+import Icon from '../../../components/Icon.astro';
+import Tag from '../../../components/Tag.astro';
+import ArticleBody from '../../../components/ArticleBody.astro';
+import { getPosts, slugs } from '../../../data/articles';
+import { languagePaths, useI18n } from '../../../i18n';
+export const getStaticPaths = () => languagePaths().flatMap(({ params }) => slugs.map((slug) => ({ params: { ...params, slug } })));
+const { t } = useI18n(Astro);
+const post = getPosts(Astro).find((p) => p.slug === Astro.params.slug)!;
+const description = post.excerpt.length > 160 ? `${post.excerpt.slice(0, 157).replace(/\s+\S*$/, '')}…` : post.excerpt;
+---
+<Base title={post.title} {description}>
+  <article class="container post">
+    <Tag type={post.type} />
+    <h1 class="heading text-h1">{post.title}</h1>
+    <ul class="post__meta text-lead">
+      <li><Icon name="calendar" /><time datetime={post.date}>{post.displayDate}</time></li>
+      <li><Icon name="clock" />{post.readTime}</li>
+    </ul>
+    <Image class:list={['post__image', { 'post__image--banner': post.artStart }]} src={post.image} alt={post.imageAlt} widths={[480, post.image.width]} sizes="(min-width: 900px) 840px, 92vw" loading="eager" fetchpriority="high" />
+    <ArticleBody blocks={post.blocks} />
+    <p class="post__source text-body"><a href={post.sourceUrl} target="_blank" rel="noopener">{t.articles.source}</a></p>
+  </article>
+</Base>
+<style>
+  .post {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  h1 {
+    max-width: 998px;
+    margin-top: var(--spacing-s);
+    text-align: center;
+  }
+  .post__meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--spacing-xs) 43px;
+    margin-top: var(--heading-gap);
+    color: var(--text-tertiary);
+  }
+  .post__meta li {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+  }
+  .post__meta :global(svg) {
+    color: var(--text-secondary);
+  }
+  .post__image {
+    width: 100%;
+    max-width: 840px;
+    height: auto;
+    aspect-ratio: 840 / 422;
+    margin-block: var(--spacing-3xl);
+    border-radius: var(--radius-16);
+    object-fit: cover;
+  }
+  /* Banners have words printed on them, so they are never cropped here. */
+  .post__image--banner {
+    aspect-ratio: auto;
+  }
+  .post__source {
+    width: 100%;
+    max-width: 744px;
+    margin-top: var(--spacing-l);
+    padding-top: var(--spacing-m);
+    border-top: 1px solid var(--border-default);
+  }
+  .post__source a {
+    color: var(--text-link);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  @media (max-width: 1023.98px) {
+    .post__image {
+      margin-block: var(--spacing-xl);
+    }
+  }
+</style>

@@ -1,0 +1,78 @@
+---
+import { Image } from 'astro:assets';
+import viewer from '../../assets/images/ai-tools-viewer.png';
+import SectionHeading from '../SectionHeading.astro';
+import Button from '../Button.astro';
+import { routes } from '../../config/site';
+import { useI18n } from '../../i18n';
+const { t, href } = useI18n(Astro);
+const c = t.home.aiAccess;
+---
+<section class="ai-access">
+  <div class="ai-access__inner">
+    <div class="ai-access__text">
+      <SectionHeading eyebrow={c.eyebrow} title={c.title} />
+      <div class="copy text-body">
+        {c.text.map((p) => <p>{p}</p>)}
+      </div>
+      <Button to={href(routes.ai)} variant="text" arrow>{c.link}</Button>
+    </div>
+    <div class="ai-access__media">
+      <Image src={viewer} alt={c.imageAlt} widths={[640, 960, 1234]} sizes="(min-width: 1200px) 617px, 90vw" />
+    </div>
+  </div>
+</section>
+<style>
+  .ai-access {
+    background: var(--background-page);
+  }
+  .ai-access__inner {
+    display: grid;
+    grid-template-columns: 552px 691px;
+    align-items: start;
+    gap: var(--spacing-m);
+    width: 1267px;
+    margin-inline-start: calc(50% - 564px);
+    min-height: 481px;
+    padding-block: 38px;
+  }
+  .ai-access__media {
+    margin-top: 21px;
+    padding: 42.4px 37px;
+    border-radius: var(--radius-16);
+    background: var(--background-brand-soft);
+  }
+  .copy {
+    display: grid;
+    gap: var(--spacing-xs);
+    max-width: 428px;
+    margin-block: var(--heading-gap) 27px;
+  }
+  @media (max-width: 1439.98px) {
+    .ai-access__inner {
+      grid-template-columns: 1fr 1.25fr;
+      align-items: center;
+      width: auto;
+      max-width: calc(var(--container) + 2 * var(--margin));
+      margin-inline: auto;
+      padding-inline: var(--margin);
+    }
+    .ai-access__media {
+      margin-top: 0;
+      padding: 6%;
+    }
+  }
+  @media (max-width: 1023.98px) {
+    .ai-access__inner {
+      grid-template-columns: 1fr;
+      gap: var(--spacing-l);
+      padding-block: var(--spacing-2xl);
+    }
+    .copy {
+      max-width: none;
+    }
+    .ai-access__text > :global(.button) {
+      padding-inline-start: 0;
+    }
+  }
+</style>

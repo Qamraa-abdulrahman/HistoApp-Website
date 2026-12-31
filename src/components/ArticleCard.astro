@@ -1,0 +1,114 @@
+---
+/** Figma: Articles / Type=Article Card. */
+import { Image } from 'astro:assets';
+import CropImage from './CropImage.astro';
+import Tag from './Tag.astro';
+import type { Post } from '../data/articles';
+import { useI18n } from '../i18n';
+import Icon from './Icon.astro';
+interface Props { post: Post; eager?: boolean }
+const { post, eager = false } = Astro.props;
+const { t } = useI18n(Astro);
+const loading = eager ? 'eager' : 'lazy';
+/** Region of a banner to the right of its printed title, in the 361:330 shape of the photo slot. */
+const region = (start: number): [number, number, number, number] => {
+  const shape = (361 / 330) * (post.image.height / post.image.width);
+  const w = Math.min(shape, 1 - start);
+  return [w, w / shape, 1 - w, (1 - w / shape) / 2];
+};
+---
+<article class="article-card">
+  <div class="article-card__photo">{post.artStart ? <CropImage src={post.image} alt={post.imageAlt} crop={region(post.artStart)} {loading} /> : <Image src={post.image} alt={post.imageAlt} width={722} {loading} />}</div>
+  <div class="article-card__content">
+    <div class="article-card__meta">
+      <Tag type={post.type} />
+      <time class="copy text-body" datetime={post.date}>{post.displayDate}</time>
+    </div>
+    <h2 class="heading text-h4"><a href={post.link}>{post.title}</a></h2>
+    <span class="article-card__more text-button" aria-hidden="true">{t.articles.read} <Icon name="arrow-post" /></span>
+  </div>
+</article>
+<style>
+  .article-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    border-radius: var(--radius-12);
+    background: var(--background-page);
+    overflow: hidden;
+  }
+  /* Drawn above the photo, as in Figma, and does not take up layout space. */
+  .article-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 2px solid var(--border-default);
+    border-radius: inherit;
+    pointer-events: none;
+    transition: border-color var(--duration-fast);
+  }
+  .article-card__photo {
+    aspect-ratio: 361 / 330;
+    border-radius: var(--radius-12);
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+  }
+  .article-card__photo :global(img:not(.crop-image)) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .article-card__photo :global(img) {
+    transition: transform 400ms var(--ease-smart);
+  }
+  .article-card__content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: var(--spacing-m);
+  }
+  .article-card__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacing-xs) var(--spacing-sm);
+  }
+  h2 {
+    margin-block: var(--spacing-s) var(--spacing-m);
+  }
+  a::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    border-radius: var(--radius-12);
+  }
+  a:focus-visible {
+    outline: none;
+  }
+  a:focus-visible::before {
+    outline: 3px solid var(--focus-ring);
+    outline-offset: -3px;
+  }
+  .article-card__more {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    margin-top: auto;
+    color: var(--text-link);
+  }
+  .article-card__more :global(svg) {
+    transition: transform var(--duration-fast);
+  }
+  .article-card:hover::after {
+    border-color: var(--border-brand);
+  }
+  .article-card:hover :global(img) {
+    transform: scale(1.03);
+  }
+  .article-card:hover .article-card__more :global(svg) {
+    transform: translateX(4px);
+  }
+</style>

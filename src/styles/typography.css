@@ -1,0 +1,199 @@
+/* Figma collection "03 — Typography". Sizes are rem so text respects the
+   visitor's browser font-size setting (1rem = 16px in Figma). */
+:root {
+  --family-montserrat: "Montserrat Variable", "Montserrat", system-ui, sans-serif;
+  --family-cairo: "Cairo Variable", "Cairo", system-ui, sans-serif;
+  --family-base: var(--family-montserrat);
+
+  --display-xl-size: 4.5rem;
+  --display-xl-line: 5rem;
+  --display-xl-weight: 700;
+  --display-l-size: 4rem;
+  --display-l-line: 4.5rem;
+  --display-l-weight: 700;
+  --display-m-size: 3.5rem;
+  --display-m-line: 4rem;
+  --display-m-weight: 700;
+  --heading-h1-size: 3.5rem;
+  --heading-h1-line: 4rem;
+  --heading-h1-weight: 700;
+  --heading-h2-size: 2.5rem;
+  --heading-h2-line: 3.125rem;
+  --heading-h2-weight: 700;
+  --heading-h3-size: 1.75rem;
+  --heading-h3-line: 2.25rem;
+  --heading-h3-weight: 700;
+  --heading-h4-size: 1.375rem;
+  --heading-h4-line: 1.875rem;
+  --heading-h4-weight: 700;
+  --heading-h5-size: 1.5rem;
+  --heading-h5-line: 2rem;
+  --heading-h5-weight: 600;
+  --heading-h6-size: 1.25rem;
+  --heading-h6-line: 1.75rem;
+  --heading-h6-weight: 600;
+  --body-xl-size: 1.25rem;
+  --body-xl-line: 1.875rem;
+  --body-xl-weight: 400;
+  --body-l-size: 1.25rem;
+  --body-l-line: 2rem;
+  --body-l-weight: 400;
+  --body-m-size: 1rem;
+  --body-m-line: 1.625rem;
+  --body-m-weight: 400;
+  --body-s-size: 0.875rem;
+  --body-s-line: 1.375rem;
+  --body-s-weight: 400;
+  --body-xs-size: 0.75rem;
+  --body-xs-line: 1.125rem;
+  --body-xs-weight: 400;
+  --label-l-size: 1rem;
+  --label-l-line: 1.25rem;
+  --label-l-weight: 500;
+  --label-m-size: 1rem;
+  --label-m-line: 1.5rem;
+  --label-m-weight: 700;
+  --label-s-size: 0.75rem;
+  --label-s-line: 1rem;
+  --label-s-weight: 500;
+  --caption-m-size: 0.75rem;
+  --caption-m-line: 1.125rem;
+  --caption-m-weight: 700;
+  --caption-s-size: 0.625rem;
+  --caption-s-line: 0.875rem;
+  --caption-s-weight: 400;
+  --mobile-heading-h1-size: 2.25rem;
+  --mobile-heading-h1-line: 2.75rem;
+  --mobile-heading-h1-weight: 700;
+  --mobile-heading-h2-size: 1.75rem;
+  --mobile-heading-h2-line: 2.25rem;
+  --mobile-heading-h2-weight: 700;
+  --mobile-heading-h3-size: 1.5rem;
+  --mobile-heading-h3-line: 2rem;
+  --mobile-heading-h3-weight: 700;
+  --mobile-heading-h4-size: 1.25rem;
+  --mobile-heading-h4-line: 1.75rem;
+  --mobile-heading-h4-weight: 700;
+  --mobile-body-l-size: 1.125rem;
+  --mobile-body-l-line: 1.75rem;
+  --mobile-body-l-weight: 400;
+  --mobile-body-m-size: 1rem;
+  --mobile-body-m-line: 1.625rem;
+  --mobile-body-m-weight: 400;
+  --mobile-label-m-size: 1rem;
+  --mobile-label-m-line: 1.5rem;
+  --mobile-label-m-weight: 700;
+  --mobile-body-s-size: 0.875rem;
+  --mobile-body-s-line: 1.375rem;
+  --mobile-body-s-weight: 400;
+  --mobile-caption-m-size: 0.75rem;
+  --mobile-caption-m-line: 1.125rem;
+  --mobile-caption-m-weight: 700;
+}
+
+/* HistoApp/Arabic/* text styles: Cairo with the same sizes and line heights, no letter spacing. */
+:root:lang(ar) {
+  --family-base: var(--family-cairo);
+}
+/* The language link is written in the other language. */
+:lang(ar) {
+  font-family: var(--family-cairo);
+}
+:lang(ar) :lang(en) {
+  font-family: var(--family-montserrat);
+}
+
+/* Local text styles: HistoApp/Desktop/*, switching to HistoApp/Mobile/* below 768px. */
+.text-h1 {
+  font-size: var(--heading-h1-size);
+  line-height: var(--heading-h1-line);
+  font-weight: var(--heading-h1-weight);
+}
+.text-h2 {
+  font-size: var(--heading-h2-size);
+  line-height: var(--heading-h2-line);
+  font-weight: var(--heading-h2-weight);
+}
+.text-h3 {
+  font-size: var(--heading-h3-size);
+  line-height: var(--heading-h3-line);
+  font-weight: var(--heading-h3-weight);
+}
+.text-h4 {
+  font-size: var(--heading-h4-size);
+  line-height: var(--heading-h4-line);
+  font-weight: var(--heading-h4-weight);
+}
+.text-lead {
+  font-size: var(--body-l-size);
+  line-height: var(--body-l-line);
+  font-weight: var(--body-l-weight);
+}
+.text-body {
+  font-size: var(--body-m-size);
+  line-height: var(--body-m-line);
+  font-weight: var(--body-m-weight);
+}
+.text-button {
+  font-size: var(--label-m-size);
+  line-height: var(--label-m-line);
+  font-weight: var(--label-m-weight);
+}
+.text-small {
+  font-size: var(--body-s-size);
+  line-height: var(--body-s-line);
+  font-weight: var(--body-s-weight);
+}
+.text-caption {
+  font-size: var(--caption-m-size);
+  line-height: var(--caption-m-line);
+  font-weight: var(--caption-m-weight);
+}
+
+@media (max-width: 767.98px) {
+  .text-h1 {
+    font-size: var(--mobile-heading-h1-size);
+    line-height: var(--mobile-heading-h1-line);
+    font-weight: var(--mobile-heading-h1-weight);
+  }
+  .text-h2 {
+    font-size: var(--mobile-heading-h2-size);
+    line-height: var(--mobile-heading-h2-line);
+    font-weight: var(--mobile-heading-h2-weight);
+  }
+  .text-h3 {
+    font-size: var(--mobile-heading-h3-size);
+    line-height: var(--mobile-heading-h3-line);
+    font-weight: var(--mobile-heading-h3-weight);
+  }
+  .text-h4 {
+    font-size: var(--mobile-heading-h4-size);
+    line-height: var(--mobile-heading-h4-line);
+    font-weight: var(--mobile-heading-h4-weight);
+  }
+  .text-lead {
+    font-size: var(--mobile-body-l-size);
+    line-height: var(--mobile-body-l-line);
+    font-weight: var(--mobile-body-l-weight);
+  }
+  .text-body {
+    font-size: var(--mobile-body-m-size);
+    line-height: var(--mobile-body-m-line);
+    font-weight: var(--mobile-body-m-weight);
+  }
+  .text-button {
+    font-size: var(--mobile-label-m-size);
+    line-height: var(--mobile-label-m-line);
+    font-weight: var(--mobile-label-m-weight);
+  }
+  .text-small {
+    font-size: var(--mobile-body-s-size);
+    line-height: var(--mobile-body-s-line);
+    font-weight: var(--mobile-body-s-weight);
+  }
+  .text-caption {
+    font-size: var(--mobile-caption-m-size);
+    line-height: var(--mobile-caption-m-line);
+    font-weight: var(--mobile-caption-m-weight);
+  }
+}

@@ -1,0 +1,16 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Analysis icon / Cell structure" clip-path="url(#clip0_0_23)">
+<ellipse id="Ellipse" cx="22" cy="22" rx="18.5" ry="17.5" transform="rotate(-30 22 22)" fill="#EFE9F6" stroke="#5E407F" stroke-width="2.3"/>
+<ellipse id="Ellipse_2" cx="19" cy="21" rx="7.5" ry="7" fill="#F9E8F1" stroke-width="2.3" stroke="#89345F"/>
+<circle id="Ellipse_3" cx="18" cy="20" r="2.5" fill="#89345F"/>
+<rect id="Rectangle" x="26.7189" y="8.95096" width="7" height="3" rx="1.5" transform="rotate(30 26.7189 8.95096)" fill="#5E407F"/>
+<rect id="Rectangle_2" x="24.7574" y="32.1213" width="9" height="3" rx="1.5" transform="rotate(-45 24.7574 32.1213)" fill="#5E407F"/>
+<circle id="Ellipse_4" cx="11" cy="30" r="1.5" fill="#5E407F"/>
+<circle id="Ellipse_5" cx="32" cy="21" r="1.5" fill="#5E407F"/>
+</g>
+<defs>
+<clipPath id="clip0_0_23">
+<rect width="44" height="44" fill="white"/>
+</clipPath>
+</defs>
+</svg>

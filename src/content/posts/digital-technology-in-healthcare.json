@@ -1,0 +1,180 @@
+{
+  "title": {
+    "en": "Use of Digital Technology in Healthcare",
+    "ar": "استخدام التقنية الرقمية في الرعاية الصحية"
+  },
+  "type": "article",
+  "date": "2025-01-28",
+  "author": null,
+  "sourceUrl": "https://histo-app.com/articles/digital-technology-in-healthcare/",
+  "image": "use-of-digital-technology-in-healthcare.webp",
+  "imageAlt": {
+    "en": "Doctor using a laptop with a digital brain graphic",
+    "ar": "طبيب يستخدم حاسوبًا محمولًا مع رسم رقمي لدماغ"
+  },
+  "artStart": 0.49,
+  "blocks": [
+    {
+      "t": "p",
+      "en": "The advent of digital health records has given rise to the era of healthcare big data. The shift toward digital healthcare has further fueled the growth of healthcare big data, prompting the industry to leverage data analytics for informed decision-making.",
+      "ar": "أدى ظهور السجلات الصحية الرقمية إلى بدء عصر البيانات الضخمة في الرعاية الصحية. كما أسهم التحول نحو الرعاية الصحية الرقمية في نمو هذه البيانات، ودفع القطاع إلى الاستفادة من تحليل البيانات لاتخاذ قرارات مدروسة."
+    },
+    {
+      "t": "p",
+      "en": "HistoApp, a platform that assists users in finding suitable healthcare providers in pathology, defines healthcare big data as the collection, analysis, and utilization of consumer, patient, physical, and clinical data that is too extensive or intricate for traditional data processing methods. Instead, big data is often handled using machine learning algorithms and expertise from data scientists.",
+      "ar": "يعرّف HistoApp، وهو منصة تساعد المستخدمين على إيجاد مقدمي الرعاية الصحية المناسبين في علم الأمراض، البيانات الضخمة في الرعاية الصحية بأنها جمع وتحليل واستخدام بيانات المستهلكين والمرضى والبيانات الجسدية والسريرية التي تتجاوز في حجمها أو تعقيدها قدرة طرق المعالجة التقليدية. ولذلك تُعالج البيانات الضخمة غالبًا باستخدام خوارزميات تعلم الآلة وخبرة علماء البيانات."
+    },
+    {
+      "t": "p",
+      "en": "However, grappling with the complexities of healthcare data—such as its volume, velocity, variety, and veracity—health systems need to adopt technology capable of gathering, storing, and analyzing this information to generate practical insights, according to Healthgrades.",
+      "ar": "ومع ذلك، ونظرًا إلى تعقيدات بيانات الرعاية الصحية، مثل حجمها وسرعتها وتنوعها وموثوقيتها، تحتاج الأنظمة الصحية إلى اعتماد تقنيات قادرة على جمع هذه المعلومات وحفظها وتحليلها لاستخلاص رؤى عملية، وفقًا لـ Healthgrades."
+    },
+    {
+      "t": "p",
+      "en": "The use of digital technology in healthcare has become an urgent demand in our modern life to find a viable solution to oncology diseases.",
+      "ar": "أصبح استخدام التقنية الرقمية في الرعاية الصحية مطلبًا ملحًا في حياتنا المعاصرة لإيجاد حلول عملية لأمراض الأورام."
+    },
+    {
+      "t": "h2",
+      "en": "How is AI used in medical records?",
+      "ar": "كيف يُستخدم الذكاء الاصطناعي في السجلات الطبية؟"
+    },
+    {
+      "t": "p",
+      "en": "The use of digital technology in healthcare and Artificial Intelligence (AI) is revolutionizing the management of medical records, particularly in the context of medical registries, which are comprehensive databases that collect information about patients with specific conditions.",
+      "ar": "يُحدث استخدام التقنية الرقمية والذكاء الاصطناعي (AI) في الرعاية الصحية تحولًا في إدارة السجلات الطبية، خاصة في سياق السجلات الطبية المتخصصة، وهي قواعد بيانات شاملة تجمع معلومات عن مرضى يعانون من حالات محددة."
+    },
+    {
+      "t": "p",
+      "en": "For cancer patients, AI algorithms can analyze vast amounts of data to identify patterns and trends, aiding in early detection and personalized treatment plans. This enhances patient-centred care by tailoring interventions to individual needs, improving outcomes and quality of life.",
+      "ar": "بالنسبة إلى مرضى السرطان، يمكن لخوارزميات الذكاء الاصطناعي تحليل كميات هائلة من البيانات لتحديد الأنماط والاتجاهات، مما يساعد على الاكتشاف المبكر ووضع خطط علاج مخصصة. ويعزز ذلك الرعاية المتمحورة حول المريض من خلال تكييف التدخلات مع احتياجاته، وتحسين النتائج وجودة الحياة."
+    },
+    {
+      "t": "p",
+      "en": "AI also empowers patients by providing them with more accurate and timely information about their health, fostering a sense of control and participation in their care. In the realm of digital health, AI-driven tools streamline the management of medical records, ensuring that healthcare providers have access to the most up-to-date information, which is crucial for effective decision-making and continuity of care.",
+      "ar": "كما يمكّن الذكاء الاصطناعي المرضى من خلال تزويدهم بمعلومات أكثر دقة وفي الوقت المناسب عن صحتهم، مما يعزز شعورهم بالتحكم والمشاركة في رعايتهم. وفي مجال الصحة الرقمية، تبسّط الأدوات المدعومة بالذكاء الاصطناعي إدارة السجلات الطبية، وتضمن وصول مقدمي الرعاية الصحية إلى أحدث المعلومات، وهو أمر أساسي لاتخاذ قرارات فعالة واستمرارية الرعاية."
+    },
+    {
+      "t": "p",
+      "en": "Through these advancements, AI is not only optimizing the efficiency of medical registries but also playing a pivotal role in enhancing patient empowerment and delivering superior patient-centred care.",
+      "ar": "من خلال هذه التطورات، لا يحسّن الذكاء الاصطناعي كفاءة السجلات الطبية فحسب، بل يؤدي أيضًا دورًا محوريًا في تعزيز تمكين المرضى وتقديم رعاية أفضل تتمحور حولهم."
+    },
+    {
+      "t": "p",
+      "en": "The medical records encompass information regarding prescribed medications, including dosages and administration guidelines. This comprehensive data plays a crucial role in understanding the overall management of a patient’s health. It serves as a dynamic component that reflects the flexibility of healthcare approaches based on the patient’s response to treatment.",
+      "ar": "تشمل السجلات الطبية معلومات عن الأدوية الموصوفة، بما فيها الجرعات وإرشادات الاستخدام. وتؤدي هذه البيانات الشاملة دورًا أساسيًا في فهم الإدارة العامة لصحة المريض، وتعكس مرونة أساليب الرعاية بناءً على استجابة المريض للعلاج."
+    },
+    {
+      "t": "p",
+      "en": "Scroll down for more information about the use of digital technology in healthcare.",
+      "ar": "تابع القراءة لمزيد من المعلومات عن استخدام التقنية الرقمية في الرعاية الصحية."
+    },
+    {
+      "t": "img",
+      "src": "digital-technology-in-oncology-diagnosis.webp"
+    },
+    {
+      "t": "h2",
+      "en": "Digital Technology in Oncology Diagnosis",
+      "ar": "التقنية الرقمية في تشخيص الأورام"
+    },
+    {
+      "t": "p",
+      "en": "Digital technology is transforming oncology diagnosis, offering groundbreaking tools that enhance accuracy and efficiency. Medical registries, which compile comprehensive data about cancer patients, are now leveraging advanced digital health solutions to streamline the collection and analysis of patient information. This integration supports patient-centred care by enabling more precise and individualized diagnosis and treatment plans.",
+      "ar": "تُحدث التقنية الرقمية تحولًا في تشخيص الأورام من خلال أدوات رائدة تعزز الدقة والكفاءة. وتستفيد السجلات الطبية التي تجمع بيانات شاملة عن مرضى السرطان من حلول الصحة الرقمية المتقدمة لتبسيط جمع معلومات المرضى وتحليلها. ويدعم هذا التكامل الرعاية المتمحورة حول المريض من خلال تشخيص وخطط علاج أكثر دقة وتخصيصًا."
+    },
+    {
+      "t": "p",
+      "en": "For cancer patients, digital healthcare tools such as AI and machine learning algorithms can analyze imaging and pathology data with unprecedented accuracy, leading to earlier and more accurate diagnoses. These technologies empower patients by providing them with detailed insights into their condition and treatment options, fostering active participation in their care decisions.",
+      "ar": "بالنسبة إلى مرضى السرطان، يمكن لأدوات الرعاية الصحية الرقمية مثل خوارزميات الذكاء الاصطناعي وتعلم الآلة تحليل بيانات التصوير وعلم الأمراض بدقة غير مسبوقة، مما يؤدي إلى تشخيص أبكر وأكثر دقة. وتمكّن هذه التقنيات المرضى من خلال تزويدهم برؤى مفصلة عن حالتهم وخيارات علاجهم، بما يشجع مشاركتهم الفعالة في قرارات الرعاية."
+    },
+    {
+      "t": "p",
+      "en": "Digital health innovations also facilitate seamless communication between healthcare providers, ensuring that all involved in a patient’s care have access to the latest and most comprehensive information.",
+      "ar": "تسهّل ابتكارات الصحة الرقمية كذلك التواصل السلس بين مقدمي الرعاية الصحية، بما يضمن وصول جميع المشاركين في رعاية المريض إلى أحدث المعلومات وأشملها."
+    },
+    {
+      "t": "p",
+      "en": "By enhancing the efficiency and accuracy of oncology diagnosis, digital technology plays a crucial role in advancing patient empowerment and delivering high-quality, patient-centred care in the fight against cancer.",
+      "ar": "من خلال تعزيز كفاءة تشخيص الأورام ودقته، تؤدي التقنية الرقمية دورًا أساسيًا في تمكين المرضى وتقديم رعاية عالية الجودة تتمحور حولهم في مكافحة السرطان."
+    },
+    {
+      "t": "p",
+      "en": "Don’t quit reading our article on the use of digital technology in healthcare, we still have more to say.",
+      "ar": "واصل قراءة مقالنا عن استخدام التقنية الرقمية في الرعاية الصحية، فلا يزال لدينا المزيد."
+    },
+    {
+      "t": "img",
+      "src": "how-digital-health-innovations-help-cancer-patients.webp"
+    },
+    {
+      "t": "h2",
+      "en": "How Digital Health Innovations Help Cancer Patients",
+      "ar": "كيف تساعد ابتكارات الصحة الرقمية مرضى السرطان"
+    },
+    {
+      "t": "p",
+      "en": "The use of digital technology in healthcare helps innovate the treatment methods for Cancer patients. Digital health innovations are revolutionizing cancer care, offering transformative benefits for cancer patients by integrating advanced technologies into healthcare.",
+      "ar": "يساعد استخدام التقنية الرقمية في الرعاية الصحية على ابتكار أساليب علاج لمرضى السرطان. وتُحدث ابتكارات الصحة الرقمية تحولًا في رعاية مرضى السرطان، وتقدم لهم فوائد كبيرة من خلال دمج التقنيات المتقدمة في الرعاية الصحية."
+    },
+    {
+      "t": "p",
+      "en": "Medical registries, which store detailed patient data, are now enhanced with digital health tools, enabling more precise data collection and analysis. This leads to better-informed treatment protocols and supports patient-centred care by allowing healthcare providers to develop individualized treatment plans based on comprehensive, real-time patient data.",
+      "ar": "أصبحت السجلات الطبية التي تحفظ بيانات مفصلة عن المرضى معززة بأدوات الصحة الرقمية، مما يتيح جمع البيانات وتحليلها بدقة أكبر. ويؤدي ذلك إلى بروتوكولات علاج أفضل، ويدعم الرعاية المتمحورة حول المريض من خلال تمكين مقدمي الرعاية من وضع خطط علاج فردية تستند إلى بيانات شاملة وفورية."
+    },
+    {
+      "t": "p",
+      "en": "Digital healthcare solutions, such as telemedicine, remote monitoring, and AI-driven diagnostic tools, provide cancer patients with more accessible and convenient care options, minimizing the need for frequent hospital visits and enabling continuous health monitoring from home.",
+      "ar": "تقدم حلول الرعاية الصحية الرقمية، مثل التطبيب عن بُعد والمتابعة عن بُعد وأدوات التشخيص المدعومة بالذكاء الاصطناعي، خيارات رعاية أيسر وأكثر ملاءمة لمرضى السرطان، وتقلل الحاجة إلى زيارات المستشفى المتكررة، وتتيح متابعة الصحة باستمرار من المنزل."
+    },
+    {
+      "t": "p",
+      "en": "These innovations empower patients by giving them direct access to their health information, fostering a deeper understanding of their condition and enabling them to participate actively in their treatment decisions.",
+      "ar": "تمكّن هذه الابتكارات المرضى من خلال إتاحة الوصول المباشر إلى معلوماتهم الصحية، مما يعزز فهمهم لحالتهم ويتيح لهم المشاركة الفعالة في قرارات العلاج."
+    },
+    {
+      "t": "p",
+      "en": "Additionally, digital health platforms facilitate seamless communication and coordination among healthcare providers, ensuring that all aspects of a patient’s care are synchronized and optimized. By enhancing patient empowerment and delivering high-quality, patient-centred care, digital health innovations are significantly improving the lives of cancer patients.",
+      "ar": "كما تسهّل منصات الصحة الرقمية التواصل والتنسيق بين مقدمي الرعاية الصحية، بما يضمن تكامل جميع جوانب رعاية المريض. ومن خلال تمكين المرضى وتقديم رعاية عالية الجودة تتمحور حولهم، تحسّن ابتكارات الصحة الرقمية حياة مرضى السرطان بشكل كبير."
+    },
+    {
+      "t": "p",
+      "en": "Stay tuned to our article on The use of digital technology in healthcare.",
+      "ar": "تابع مقالنا عن استخدام التقنية الرقمية في الرعاية الصحية."
+    },
+    {
+      "t": "img",
+      "src": "digital-technology-in-oncology-diagnosis.webp"
+    },
+    {
+      "t": "h2",
+      "en": "HistoApp rule in pathology slides, Digital Pathology & fighting Cancer",
+      "ar": "دور HistoApp في الشرائح المرضية وعلم الأمراض الرقمي ومكافحة السرطان"
+    },
+    {
+      "t": "p",
+      "en": "HistoApp plays a pivotal role in The use of digital technology in healthcare. The HistoApp is a groundbreaking tool in digital pathology, playing a crucial role in the analysis of pathology slides and the fight against cancer. Integrating seamlessly with medical registries, HistoApp leverages advanced image analysis algorithms to accurately interpret pathology slides, facilitating faster and more precise diagnoses.",
+      "ar": "يؤدي HistoApp دورًا محوريًا في استخدام التقنية الرقمية في الرعاية الصحية. وهو أداة رائدة في علم الأمراض الرقمي، ولها دور أساسي في تحليل الشرائح المرضية ومكافحة السرطان. ومن خلال التكامل السلس مع السجلات الطبية، يستفيد HistoApp من خوارزميات متقدمة لتحليل الصور لتفسير الشرائح المرضية بدقة، مما يسهّل تشخيصًا أسرع وأكثر دقة."
+    },
+    {
+      "t": "p",
+      "en": "The use of digital technology in healthcare supports patient-centred care by allowing pathologists to tailor their assessments and treatment recommendations based on highly detailed and accurate data. For cancer patients, the use of HistoApp in digital healthcare means earlier detection and more effective treatment plans, significantly improving prognosis and quality of life.",
+      "ar": "يدعم استخدام التقنية الرقمية في الرعاية الصحية الرعاية المتمحورة حول المريض، إذ يتيح لأخصائيي علم الأمراض تكييف تقييماتهم وتوصياتهم العلاجية بناءً على بيانات دقيقة ومفصلة. وبالنسبة إلى مرضى السرطان، يعني استخدام HistoApp اكتشافًا أبكر وخطط علاج أكثر فعالية، مما يحسّن توقعات سير المرض وجودة الحياة بشكل كبير."
+    },
+    {
+      "t": "p",
+      "en": "Additionally, the app empowers patients by providing them with more reliable and timely diagnostic information, enabling them to make informed decisions about their care. Digital health tools like HistoApp enhance communication and collaboration among healthcare providers, ensuring that every aspect of a patient’s care is well-coordinated.",
+      "ar": "كما يمكّن التطبيق المرضى من خلال تزويدهم بمعلومات تشخيصية أكثر موثوقية وفي الوقت المناسب، ليتخذوا قرارات مدروسة بشأن رعايتهم. وتعزز أدوات الصحة الرقمية مثل HistoApp التواصل والتعاون بين مقدمي الرعاية الصحية، بما يضمن التنسيق الجيد لكل جوانب رعاية المريض."
+    },
+    {
+      "t": "p",
+      "en": "By advancing the capabilities of digital pathology, HistoApp is a powerful ally in the ongoing battle against cancer, promoting patient empowerment and delivering superior, patient-centred care.",
+      "ar": "من خلال تطوير إمكانات علم الأمراض الرقمي، يُعد HistoApp حليفًا قويًا في المعركة المستمرة ضد السرطان، ويعزز تمكين المرضى ويقدم رعاية متميزة تتمحور حولهم."
+    },
+    {
+      "t": "p",
+      "en": "We finished our article on the use of digital technology in healthcare and we hope it is useful. Please follow us for more information about the use of digital technology in healthcare.",
+      "ar": "بهذا نختتم مقالنا عن استخدام التقنية الرقمية في الرعاية الصحية، ونأمل أن يكون مفيدًا. تابعنا لمزيد من المعلومات حول هذا الموضوع."
+    }
+  ]
+}

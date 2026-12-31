@@ -1,0 +1,9 @@
+---
+/** Category tag for posts. NEWS is pink, ARTICLES is the brand purple; everything else is shared. */
+import type { PostType } from '../data/articles';
+import { useI18n } from '../i18n';
+interface Props { type: PostType }
+const { type } = Astro.props;
+const { t } = useI18n(Astro);
+---
+<span class:list={['tag', 'tag--badge', 'text-caption', { 'tag--news': type === 'news' }]} data-tag={type}>{t.common.tags[type]}</span>

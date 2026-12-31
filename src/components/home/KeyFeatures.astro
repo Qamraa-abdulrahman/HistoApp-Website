@@ -1,0 +1,67 @@
+---
+import CheckList from '../CheckList.astro';
+import FeatureMedia from '../FeatureMedia.astro';
+import Eyebrow from '../Eyebrow.astro';
+import { useI18n } from '../../i18n';
+const t = useI18n(Astro).t.home.features;
+---
+<section class="key-features">
+  <FeatureMedia />
+  <div class="key-features__text">
+    <Eyebrow>{t.eyebrow}</Eyebrow>
+    <h2 class="text-h3">{t.title}</h2>
+    <p class="text-lead">{t.lead}</p>
+    <CheckList items={t.items} />
+  </div>
+</section>
+<style>
+  .key-features {
+    display: grid;
+    grid-template-columns: 623fr 599fr;
+    gap: var(--gutter);
+    width: 100%;
+    max-width: 1246px;
+    margin-inline: auto;
+    padding-block: 32px 18px;
+  }
+  .key-features__text {
+    padding-top: 35px;
+  }
+  h2 {
+    margin-top: var(--spacing-s);
+    color: var(--text-primary);
+  }
+  p.text-lead {
+    max-width: 498px;
+    margin-block: var(--heading-gap) var(--spacing-2xl);
+    color: var(--text-secondary);
+  }
+  @media (min-width: 1440px) {
+    .key-features {
+      margin-inline-start: calc(50% - 635px);
+    }
+  }
+  @media (max-width: 1439.98px) {
+    .key-features {
+      padding-inline: var(--margin);
+    }
+  }
+  @media (max-width: 1199.98px) {
+    .key-features {
+      align-items: center;
+    }
+    .key-features__text {
+      padding-top: 0;
+    }
+  }
+  @media (max-width: 1023.98px) {
+    .key-features {
+      grid-template-columns: 1fr;
+      gap: var(--spacing-l);
+      padding-block: 0;
+    }
+    p.text-lead {
+      margin-block: var(--heading-gap) var(--spacing-l);
+    }
+  }
+</style>

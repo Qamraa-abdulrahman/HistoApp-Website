@@ -1,0 +1,135 @@
+{
+  "title": {
+    "en": "Using Artificial Intelligence in Cancer Therapy",
+    "ar": "استخدام الذكاء الاصطناعي في علاج السرطان"
+  },
+  "type": "article",
+  "date": "2025-01-15",
+  "author": null,
+  "sourceUrl": "https://histo-app.com/articles/artificial-intelligence-in-cancer-therapy/",
+  "image": "artificial-intelligence-in-cancer-therapy.webp",
+  "imageAlt": {
+    "en": "Hospital corridor with a pink ribbon graphic",
+    "ar": "ممر مستشفى مع رسم لشريط وردي"
+  },
+  "artStart": 0.51,
+  "blocks": [
+    {
+      "t": "p",
+      "en": "Using artificial intelligence in healthcare has rapidly evolved and demonstrated potential in transforming biomedical cancer research by offering innovative solutions for cancer diagnosis, treatment, and patient care. Over the past two decades, Smart technology in healthcare has played a pivotal role in revolutionizing various facets of cancer clinical research, including radiodiagnosis, radiotherapy, chemotherapy, immunotherapy, targeted therapy, surgery, and nanotechnology.",
+      "ar": "تطور استخدام الذكاء الاصطناعي في الرعاية الصحية بسرعة، وأظهر قدرته على إحداث تحول في أبحاث السرطان الطبية الحيوية من خلال حلول مبتكرة لتشخيص السرطان وعلاجه ورعاية المرضى. وعلى مدى العقدين الماضيين، أدت التقنية الذكية في الرعاية الصحية دورًا محوريًا في تطوير جوانب مختلفة من الأبحاث السريرية للسرطان، منها التشخيص الإشعاعي والعلاج الإشعاعي والعلاج الكيميائي والعلاج المناعي والعلاج الموجّه والجراحة وتقنية النانو."
+    },
+    {
+      "t": "p",
+      "en": "Healthcare and Artificial intelligence have enabled early detection and precise characterization of cancer through advanced image analysis techniques. Smart technology in healthcare enhances the accuracy of medical imaging, facilitates precise tumour boundary delineation in radiotherapy, predicts patient responses in chemotherapy, selects ideal candidates for immunotherapy, identifies specific molecular targets for targeted therapy, and offers real-time support in surgery.",
+      "ar": "أتاح الذكاء الاصطناعي في الرعاية الصحية الاكتشاف المبكر للسرطان وتوصيفه بدقة من خلال تقنيات متقدمة لتحليل الصور. وتعزز التقنية الذكية دقة التصوير الطبي، وتسهّل تحديد حدود الورم بدقة في العلاج الإشعاعي، وتتوقع استجابة المرضى للعلاج الكيميائي، وتساعد على اختيار المرشحين المناسبين للعلاج المناعي، وتحدد أهدافًا جزيئية للعلاج الموجّه، وتقدم دعمًا فوريًا أثناء الجراحة."
+    },
+    {
+      "t": "p",
+      "en": "The synergy between Artificial Technology and nanotechnology promises the development of personalized nanomedicines for more efficient and targeted cancer treatments. Despite challenges related to data quality, interpretability, and ethical considerations, the future of AI in cancer research holds tremendous promise for improving patient outcomes through advanced and individualized care.",
+      "ar": "يَعِد التكامل بين الذكاء الاصطناعي وتقنية النانو بتطوير أدوية نانوية مخصصة لعلاج السرطان بكفاءة ودقة أكبر. ورغم التحديات المتعلقة بجودة البيانات وقابلية التفسير والاعتبارات الأخلاقية، يحمل مستقبل الذكاء الاصطناعي في أبحاث السرطان إمكانات هائلة لتحسين نتائج المرضى من خلال رعاية متقدمة ومخصصة."
+    },
+    {
+      "t": "p",
+      "en": "There is a wide range of using artificial intelligence in cancer therapy in our current and future lives, so let us look at the revolution coming our way.",
+      "ar": "تتنوع استخدامات الذكاء الاصطناعي في علاج السرطان في حاضرنا ومستقبلنا، فلنلقِ نظرة على هذه الثورة القادمة."
+    },
+    {
+      "t": "img",
+      "src": "artificial-intelligence-in-cancer-therapy-and-healthcare.webp"
+    },
+    {
+      "t": "h2",
+      "en": "Artificial Intelligence in Cancer Therapy and Healthcare",
+      "ar": "الذكاء الاصطناعي في علاج السرطان والرعاية الصحية"
+    },
+    {
+      "t": "p",
+      "en": "Cancer stands as one of the foremost causes of fatalities worldwide. According to the World Health Organization (WHO) data from 2022, it is the second leading cause of death among noncommunicable diseases, claiming 9.3 million lives annually, second only to cardiovascular diseases (17.9 million), which makes using [artificial intelligence in cancer therapy](/ai/) is highly demanded.",
+      "ar": "يُعد السرطان من أبرز أسباب الوفاة في العالم. ووفقًا لبيانات منظمة الصحة العالمية (WHO) لعام 2022، فهو ثاني أسباب الوفاة بين الأمراض غير السارية، إذ يودي بحياة 9.3 مليون شخص سنويًا، ولا يسبقه إلا أمراض القلب والأوعية الدموية (17.9 مليون)، مما يجعل استخدام [الذكاء الاصطناعي في علاج السرطان](/ai/) مطلوبًا بشدة."
+    },
+    {
+      "t": "p",
+      "en": "This significant impact has spurred extensive innovative efforts by academia and the pharmaceutical industry, leading to the development of new diagnostic and treatment technologies, including immunotherapy, the Internet of Things in healthcare and precision medicine.",
+      "ar": "حفز هذا الأثر الكبير جهودًا ابتكارية واسعة من الأوساط الأكاديمية وقطاع الأدوية، أدت إلى تطوير تقنيات جديدة للتشخيص والعلاج، منها العلاج المناعي وإنترنت الأشياء في الرعاية الصحية والطب الدقيق."
+    },
+    {
+      "t": "p",
+      "en": "Recently, there has been a growing interest in leveraging artificial intelligence (AI) and health information management and technology for the development of new diagnostics, treatments, and Internet of Things medical devices. AI encompasses a range of technologies such as deep learning, machine learning, healthcare and artificial intelligence, neural networks, and rule-based systems.",
+      "ar": "تزايد الاهتمام مؤخرًا بالاستفادة من الذكاء الاصطناعي (AI) وتقنيات إدارة المعلومات الصحية في تطوير وسائل تشخيص وعلاجات وأجهزة طبية جديدة قائمة على إنترنت الأشياء. ويشمل الذكاء الاصطناعي مجموعة من التقنيات مثل التعلم العميق وتعلم الآلة والشبكات العصبية والأنظمة القائمة على القواعد."
+    },
+    {
+      "t": "p",
+      "en": "Stay tuned to our critical information about using artificial intelligence in cancer therapy.",
+      "ar": "تابع معنا المعلومات المهمة حول استخدام الذكاء الاصطناعي في علاج السرطان."
+    },
+    {
+      "t": "img",
+      "src": "ai-in-medical-registries-and-digital-pathology-slides.webp"
+    },
+    {
+      "t": "h2",
+      "en": "AI in Medical Registries and Digital Pathology Slides",
+      "ar": "الذكاء الاصطناعي في السجلات الطبية والشرائح المرضية الرقمية"
+    },
+    {
+      "t": "p",
+      "en": "With advancements in deep learning, healthcare and artificial intelligence have developed various AI applications that serve pathology such as HistoApp. [Digital pathology](/#platform) through whole slide images (WSIs) has led to the development of AI for diagnostic tasks, particularly in cancer research. Studies have shown promising results in AI’s ability to detect breast cancer in lymph nodes and predict tumour origin in cases of cancer of unknown primary (CUP). AI has also been used to predict 5-year survival in colorectal cancer patients and mutation status across multiple tumour types.",
+      "ar": "مع تقدم التعلم العميق، ظهرت تطبيقات متنوعة للذكاء الاصطناعي تخدم علم الأمراض، مثل HistoApp. وقد أدى [علم الأمراض الرقمي](/#platform) من خلال صور الشرائح الكاملة (WSIs) إلى تطوير الذكاء الاصطناعي للمهام التشخيصية، خاصة في أبحاث السرطان. وأظهرت الدراسات نتائج واعدة في قدرة الذكاء الاصطناعي على اكتشاف سرطان الثدي في العقد اللمفاوية وتوقع منشأ الورم في حالات السرطان مجهول المنشأ (CUP). كما استُخدم لتوقع البقاء على قيد الحياة لمدة 5 سنوات لدى مرضى سرطان القولون والمستقيم، ولتحديد حالة الطفرات في أنواع متعددة من الأورام."
+    },
+    {
+      "t": "p",
+      "en": "Using artificial intelligence in cancer therapy is a pivotal subject to discuss and” IoT and Healthcare” is the talk of the hour.",
+      "ar": "استخدام الذكاء الاصطناعي في علاج السرطان موضوع محوري يستحق النقاش، و«إنترنت الأشياء والرعاية الصحية» حديث الساعة."
+    },
+    {
+      "t": "p",
+      "en": "Internet of Things (IoT) medical devices present new opportunities for healthcare professionals to remotely monitor patients and for patients to track their health. Wearable IoT of healthcare devices offer a range of benefits and challenges for both healthcare providers and patients.",
+      "ar": "توفر الأجهزة الطبية القائمة على إنترنت الأشياء (IoT) فرصًا جديدة للممارسين الصحيين لمتابعة المرضى عن بُعد، وللمرضى لتتبع صحتهم. وتقدم الأجهزة القابلة للارتداء مجموعة من الفوائد والتحديات لمقدمي الرعاية الصحية والمرضى على حد سواء."
+    },
+    {
+      "t": "p",
+      "en": "For instance, they enable remote patient monitoring, which is a common application of Internet of Things Medical devices in healthcare. These devices can automatically gather health data such as heart rate, blood pressure, and temperature from patients who are not physically present in a healthcare facility, eliminating the need for in-person visits and manual data collection. They also facilitate heart rate monitoring for patients in healthcare facilities.",
+      "ar": "فعلى سبيل المثال، تتيح هذه الأجهزة متابعة المرضى عن بُعد، وهي من التطبيقات الشائعة لإنترنت الأشياء في الرعاية الصحية. ويمكنها جمع البيانات الصحية تلقائيًا، مثل معدل ضربات القلب وضغط الدم ودرجة الحرارة، من مرضى غير موجودين في المنشأة الصحية، مما يغني عن الزيارات الحضورية وجمع البيانات يدويًا. كما تسهّل مراقبة معدل ضربات القلب للمرضى داخل المنشآت الصحية."
+    },
+    {
+      "t": "p",
+      "en": "Unlike periodic checks, IoT and healthcare devices can track rapid fluctuations in heart rates, and they provide continuous monitoring without restricting the patient’s mobility. Additionally, many hospitals and healthcare facilities use IoT devices to remind individuals to sanitize their hands when entering hospital rooms. While these devices can’t physically sanitize hands, research indicates that they can significantly reduce infection rates by more than 60 per cent in hospitals.",
+      "ar": "بخلاف الفحوصات الدورية، يمكن لأجهزة إنترنت الأشياء تتبع التقلبات السريعة في معدل ضربات القلب، وتوفير مراقبة مستمرة دون تقييد حركة المريض. كما تستخدم مستشفيات ومنشآت صحية كثيرة هذه الأجهزة لتذكير الأشخاص بتعقيم أيديهم عند دخول غرف المستشفى. ومع أنها لا تعقم الأيدي فعليًا، تشير الأبحاث إلى أنها قد تخفض معدلات العدوى في المستشفيات بأكثر من 60%."
+    },
+    {
+      "t": "p",
+      "en": "Stay with us to read more about Using artificial intelligence in cancer therapy.",
+      "ar": "تابع القراءة لمعرفة المزيد عن استخدام الذكاء الاصطناعي في علاج السرطان."
+    },
+    {
+      "t": "img",
+      "src": "histoapp-as-an-ai-digital-pathology-application.webp"
+    },
+    {
+      "t": "h2",
+      "en": "HistoApp as an AI Digital Pathology Application",
+      "ar": "HistoApp تطبيق لعلم الأمراض الرقمي مدعوم بالذكاء الاصطناعي"
+    },
+    {
+      "t": "p",
+      "en": "HistoApp is useful in the category of Using artificial intelligence in cancer therapy. HistoApp is a cutting-edge AI-driven digital pathology application designed to revolutionize the field of pathology by providing an accurate, efficient, and comprehensive analysis of histopathological images? It leverages advanced machine learning algorithms and deep learning models to assist pathologists in diagnosing diseases, identifying abnormalities, and generating detailed reports.",
+      "ar": "يندرج HistoApp ضمن استخدامات الذكاء الاصطناعي في علاج السرطان. وهو تطبيق متطور لعلم الأمراض الرقمي مدعوم بالذكاء الاصطناعي، صُمم لتطوير مجال علم الأمراض من خلال تحليل دقيق وفعال وشامل لصور الأنسجة المرضية. ويستفيد من خوارزميات تعلم الآلة ونماذج التعلم العميق المتقدمة لمساعدة أخصائيي علم الأمراض على تشخيص الأمراض وتحديد التغيرات غير الطبيعية وإعداد تقارير مفصلة."
+    },
+    {
+      "t": "p",
+      "en": "HistoApp represents a significant advancement in the field of digital pathology, leveraging the power of AI to support pathologists in their critical work. By enhancing diagnostic accuracy, increasing efficiency, and improving patient outcomes, HistoApp is poised to become an indispensable tool in modern healthcare.",
+      "ar": "يمثل HistoApp تقدمًا كبيرًا في مجال علم الأمراض الرقمي، إذ يستفيد من الذكاء الاصطناعي لدعم أخصائيي علم الأمراض في عملهم. ومن خلال تعزيز دقة التشخيص وزيادة الكفاءة وتحسين نتائج المرضى، يتجه HistoApp ليصبح أداة لا غنى عنها في الرعاية الصحية الحديثة."
+    },
+    {
+      "t": "p",
+      "en": "We hope you enjoyed reading our article Artificial Intelligence in Cancer Therapy.",
+      "ar": "نأمل أن تكون قد استمتعت بقراءة مقالنا عن الذكاء الاصطناعي في علاج السرطان."
+    },
+    {
+      "t": "p",
+      "en": "Artificial Intelligence in cancer therapy is the talk of the hour, so we suggest you read more about it.",
+      "ar": "الذكاء الاصطناعي في علاج السرطان حديث الساعة، لذا نقترح عليك قراءة المزيد عنه."
+    }
+  ]
+}

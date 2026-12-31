@@ -1,0 +1,191 @@
+---
+/** Layers, back to front: blurred image, lens, text and buttons. The site header sits above the section. */
+import { Image, getImage } from 'astro:assets';
+import tissue from '../../assets/images/home-hero-tissue.png';
+import Button from '../Button.astro';
+import { routes } from '../../config/site';
+import { useI18n } from '../../i18n';
+const { t, href } = useI18n(Astro);
+// One source for both layers, so what the lens shows is always the image behind it.
+const sharp = await getImage({ src: tissue, width: tissue.width, quality: 85 });
+---
+<section class="home-hero" data-lens-hero>
+  <div class="home-hero__art" aria-hidden="true" data-lens-art>
+    <Image class="home-hero__blur" src={tissue} alt="" width={721} loading="eager" fetchpriority="high" />
+    <div class="home-hero__lens" data-lens>
+      <div class="home-hero__glass"><img src={sharp.src} alt="" width={tissue.width} height={tissue.height} data-lens-image /></div>
+    </div>
+  </div>
+  <div class="container home-hero__text">
+    <h1 class="text-h1">{t.home.hero.title}</h1>
+    <p class="text-lead">{t.home.hero.lead}</p>
+    <div class="home-hero__actions">
+      <Button to={href(routes.contact)} arrow>{t.common.requestDemo}</Button>
+      <Button to={href(routes.workflow)} variant="secondary">{t.home.hero.workflow}</Button>
+    </div>
+  </div>
+</section>
+<style>
+  .home-hero {
+    /* Figma: image 721px, lens circle 289 x 293px centred at 73.02% / 76.07% of the image.
+       Everything is a share of --art, so the composition holds at every size. */
+    --art: clamp(560px, 50.07vw, 721px);
+    --zoom: 2;
+    --lens-w: 0.4008;
+    --lens-h: 0.4064;
+    --lens-x: 0.7302;
+    --lens-y: 0.7607;
+    position: relative;
+    height: calc(656px + var(--header-height));
+    background: var(--background-hero);
+    overflow: hidden;
+    isolation: isolate;
+    /* Vertical swipes scroll and pinches zoom as usual; sideways touches move the lens. */
+    touch-action: pan-y pinch-zoom;
+  }
+  /* In Arabic the image sits on the left, so the lens rests on its outer side too. */
+  .home-hero:dir(rtl) {
+    --lens-x: 0.2698;
+  }
+  .home-hero__art {
+    position: absolute;
+    top: calc(630px + var(--header-height) - 0.9639 * var(--art));
+    inset-inline-start: min(calc(50% - 12px), calc(100% - 0.97 * var(--art)));
+    width: var(--art);
+    height: var(--art);
+    pointer-events: none;
+    user-select: none;
+  }
+  .home-hero__blur {
+    width: 100%;
+    height: 100%;
+    filter: blur(27.8px);
+  }
+  .home-hero__lens {
+    position: absolute;
+    left: calc((var(--lens-x) - var(--lens-w) / 2) * 100%);
+    top: calc((var(--lens-y) - var(--lens-h) / 2) * 100%);
+    width: calc(var(--lens-w) * 100%);
+    height: calc(var(--lens-h) * 100%);
+    will-change: transform;
+  }
+  .home-hero__glass {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: var(--background-hero);
+    overflow: hidden;
+  }
+  /* Resting state without JavaScript: the point under the lens centre stays in place while
+     the image around it is enlarged. src/scripts/lens.ts applies the same rule as it moves. */
+  .home-hero__glass img {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: calc(var(--zoom) / var(--lens-w) * 100%);
+    max-width: none;
+    height: calc(var(--zoom) / var(--lens-h) * 100%);
+    transform: translate(
+      calc((var(--lens-w) / 2 / var(--zoom) - var(--lens-x)) * 100%),
+      calc((var(--lens-h) / 2 / var(--zoom) - var(--lens-y)) * 100%)
+    );
+    will-change: transform;
+  }
+  /* Glass highlight, drawn in Figma with layered inner shadows. */
+  .home-hero__glass::before,
+  .home-hero__glass::after {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    border-radius: 50%;
+  }
+  .home-hero__glass::before {
+    inset: 0;
+    background:
+      radial-gradient(circle at 12% 22%, rgb(255 255 255 / 0.6), transparent 34%),
+      radial-gradient(circle at 0% 52%, rgb(255 255 255 / 0.35), transparent 22%);
+  }
+  .home-hero__glass::after {
+    inset: 6%;
+    border: 9px solid rgb(255 255 255 / 0.85);
+    filter: blur(1px);
+    mask: conic-gradient(from 285deg, transparent, #000 18deg, #000 40deg, transparent 62deg);
+  }
+  .home-hero__lens::before {
+    content: '';
+    position: absolute;
+    left: -10%;
+    top: -7%;
+    width: 31%;
+    height: 38%;
+    filter: blur(6px);
+    background:
+      radial-gradient(circle at 74% 26%, rgb(255 255 255 / 0.55), transparent 26%),
+      radial-gradient(circle at 30% 65%, rgb(90 70 120 / 0.2), transparent 45%);
+  }
+  /* While it moves the lens has a soft rim, so it stays visible over the plain background. */
+  .home-hero__glass,
+  .home-hero__lens::before {
+    transition: box-shadow 300ms, opacity 300ms;
+  }
+  .home-hero__lens[data-moving] .home-hero__glass {
+    box-shadow: 0 0 0 1px var(--border-default), 0 12px 32px var(--alpha-black-16);
+  }
+  .home-hero__lens[data-moving]::before {
+    opacity: 0;
+  }
+  .home-hero__text {
+    position: relative;
+    padding-top: calc(204px + var(--header-height));
+  }
+  h1,
+  .home-hero__text p {
+    width: fit-content;
+  }
+  h1 {
+    max-width: 998px;
+    color: var(--text-primary);
+  }
+  .home-hero__text p {
+    max-width: 744px;
+    margin-top: var(--heading-gap);
+    color: var(--text-secondary);
+  }
+  .home-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-s);
+    margin-top: var(--spacing-l);
+  }
+  /* Tablet and phone: text first, then the whole image with its lens. */
+  @media (max-width: 1023.98px) {
+    .home-hero {
+      --art: min(600px, 100vw);
+      height: auto;
+      padding-block: calc(var(--spacing-2xl) + var(--header-height)) 0;
+    }
+    .home-hero__text {
+      padding-top: 0;
+    }
+    .home-hero__art {
+      top: auto;
+      bottom: 0;
+      inset-inline-start: calc(50% - var(--art) / 2);
+    }
+    .home-hero__text {
+      padding-bottom: calc(var(--art) + var(--spacing-m));
+    }
+    .home-hero__blur {
+      filter: blur(calc(var(--art) * 0.0386));
+    }
+  }
+  @media (max-width: 479.98px) {
+    .home-hero__actions :global(.button) {
+      width: 100%;
+    }
+  }
+</style>
+<script>
+  import { initLens } from '../../scripts/lens';
+  document.querySelectorAll<HTMLElement>('[data-lens-hero]').forEach(initLens);
+</script>

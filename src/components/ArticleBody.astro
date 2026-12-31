@@ -1,0 +1,109 @@
+---
+/** Renders the structured blocks of a post. */
+import { Image } from 'astro:assets';
+import { image, type Block } from '../data/articles';
+import { useI18n } from '../i18n';
+interface Props { blocks: Block[] }
+const { blocks } = Astro.props;
+const { lang, t, href } = useI18n(Astro);
+const escape = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+const inline = (s: string) =>
+  escape(s).replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, label, url) =>
+    url.startsWith('/') ? `<a href="${href(url)}">${label}</a>` : `<a href="${url}" target="_blank" rel="noopener">${label}</a>`,
+  );
+/** "Fatigue: …" and "Liver Cancer – …" get a bold lead-in, as on the official site. */
+const item = (s: string) => inline(s).replace(/^([^.:–<]{2,70}(?::| –))(?= )/, '<strong>$1</strong>');
+// Each picture illustrates the heading that follows it.
+const captionFor = (i: number) => {
+  const next = blocks.slice(i + 1).find((b) => b.t === 'h2' || b.t === 'h3');
+  return next && 'en' in next ? next[lang] : '';
+};
+---
+<div class="article-body copy text-lead">
+  {blocks.map((b, i) => {
+    if (b.t === 'img') return <Image src={image(b.src)} alt={captionFor(i)} widths={[480, 800, 1201]} sizes="(min-width: 800px) 744px, 92vw" />;
+    if (b.t === 'more') return (
+      <aside>
+        <h2 class="heading text-h4">{t.articles.related}</h2>
+        <ul>{b.items.map((x) => <li set:html={inline(x[lang])} />)}</ul>
+      </aside>
+    );
+    if ('items' in b) {
+      const List = b.t as 'ul' | 'ol';
+      return (
+        <List>
+          {b.items.map((x) => {
+            const [head, ...sub] = x[lang].split('\n');
+            return sub.length ? (
+              <li><span set:html={/[:：]/.test(head) ? item(head) : `<strong>${inline(head)}</strong>`} /><ul>{sub.map((s) => <li set:html={item(s)} />)}</ul></li>
+            ) : <li set:html={item(head)} />;
+          })}
+        </List>
+      );
+    }
+    if (b.t === 'h2') return <h2 class="heading text-h3">{b[lang]}</h2>;
+    if (b.t === 'h3') return <h3 class="heading text-h4">{b[lang]}</h3>;
+    return <p set:html={inline(b[lang])} />;
+  })}
+</div>
+<style>
+  .article-body {
+    display: grid;
+    gap: var(--spacing-s);
+    width: 100%;
+    max-width: 744px;
+  }
+  h2 {
+    margin-top: var(--spacing-l);
+  }
+  h3 {
+    margin-top: var(--spacing-xs);
+  }
+  .article-body > :global(img) {
+    width: 100%;
+    margin-top: var(--spacing-l);
+    border-radius: var(--radius-12);
+  }
+  .article-body > :global(img) + h2 {
+    margin-top: var(--spacing-s);
+  }
+  ul,
+  ol {
+    display: grid;
+    gap: var(--spacing-xs);
+    padding-inline-start: 1.6em;
+  }
+  ul {
+    list-style: disc;
+  }
+  ol {
+    list-style: decimal;
+  }
+  li > ul {
+    margin-top: var(--spacing-xs);
+  }
+  li::marker {
+    color: var(--text-brand);
+  }
+  .article-body :global(strong) {
+    color: var(--text-primary);
+  }
+  .article-body :global(a) {
+    color: var(--text-link);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    overflow-wrap: anywhere;
+  }
+  .article-body :global(a:hover) {
+    color: var(--text-link-hover);
+  }
+  aside {
+    margin-top: var(--spacing-l);
+    padding: var(--spacing-m);
+    border-radius: var(--radius-12);
+    background: var(--background-brand-subtle);
+  }
+  aside h2 {
+    margin: 0 0 var(--spacing-xs);
+  }
+</style>

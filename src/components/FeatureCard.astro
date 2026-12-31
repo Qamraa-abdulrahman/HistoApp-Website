@@ -1,0 +1,67 @@
+---
+/** Icon tile + title + text, optionally with bullets. `boxed` is the Home capability card. */
+import Icon from './Icon.astro';
+interface Props {
+  icon: string;
+  title: string;
+  text: string;
+  items?: string[];
+  boxed?: boolean;
+}
+const { icon, title, text, items, boxed = false } = Astro.props;
+---
+<article class:list={['feature-card', { 'feature-card--boxed': boxed }]}>
+  <span class="feature-card__icon"><Icon name={icon} size={['newspaper', 'share', 'sparkles'].includes(icon) ? 40 : undefined} original={icon.startsWith('analysis-')} /></span>
+  <h3 class="heading text-button">{title}</h3>
+  <div class="copy text-body">
+    <p>{text}</p>
+    {items && <ul>{items.map((i) => <li>{i}</li>)}</ul>}
+  </div>
+</article>
+<style>
+  .feature-card__icon {
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    border-radius: var(--radius-8);
+    background: var(--background-brand-soft);
+    color: var(--text-link);
+  }
+  .feature-card h3 {
+    margin-top: var(--icon-gap, var(--spacing-m));
+  }
+  .feature-card--boxed {
+    height: 100%;
+    padding: var(--spacing-m);
+    border-radius: var(--radius-12);
+    background: var(--background-surface-subtle);
+    transition: box-shadow var(--duration-fast), transform var(--duration-fast);
+  }
+  @media (hover: hover) {
+    .feature-card--boxed:hover {
+      box-shadow: 0 12px 28px var(--overlay-subtle);
+      transform: translateY(-2px);
+    }
+  }
+  h3 + div {
+    margin-top: var(--spacing-xs);
+  }
+  ul {
+    padding-inline-start: 24.6px;
+    list-style: none;
+  }
+  li {
+    position: relative;
+  }
+  li::before {
+    content: '';
+    position: absolute;
+    inset-inline-start: -15px;
+    top: 12px;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+</style>

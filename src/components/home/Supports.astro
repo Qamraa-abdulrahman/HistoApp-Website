@@ -1,0 +1,80 @@
+---
+import { useI18n } from '../../i18n';
+const t = useI18n(Astro).t.home.audiences;
+---
+<section class="container supports">
+  <h2 class="heading text-h2">{t.title}</h2>
+  <ul>
+    {t.items.map((a) => (
+      <li>
+        <h3 class="text-h4">{a.title}</h3>
+        <p class="text-small">{a.text}</p>
+      </li>
+    ))}
+  </ul>
+</section>
+<style>
+  .supports {
+    padding-block: 104px 128px;
+  }
+  h2 {
+    text-align: center;
+  }
+  /* Three cards, then two centred. Each card spans a title row and a description row of the
+     shared grid, so titles and descriptions line up across a row whatever their length. */
+  ul {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: var(--spacing-m);
+    max-width: 1008px;
+    margin: 44px auto 0;
+  }
+  li {
+    grid-column: span 2;
+    grid-row: span 2;
+    display: grid;
+    grid-template-rows: subgrid;
+    row-gap: var(--spacing-xs);
+    align-content: start;
+    padding: var(--spacing-m);
+    border-radius: var(--radius-12);
+    background: var(--background-brand-subtle);
+  }
+  li:nth-child(4) {
+    grid-column: 2 / span 2;
+  }
+  h3 {
+    min-height: 2lh;
+    color: var(--text-primary);
+  }
+  p {
+    color: var(--text-secondary);
+  }
+  @media (max-width: 1023.98px) {
+    .supports {
+      padding-block: 0;
+    }
+    ul {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      margin-top: var(--spacing-l);
+    }
+    li:nth-child(4) {
+      grid-column: span 2;
+    }
+    li:nth-child(5) {
+      grid-column: 2 / span 2;
+    }
+  }
+  @media (max-width: 639.98px) {
+    ul {
+      grid-template-columns: 1fr;
+      gap: var(--gutter);
+    }
+    li:nth-child(n) {
+      grid-column: auto;
+    }
+    h3 {
+      min-height: 0;
+    }
+  }
+</style>

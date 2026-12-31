@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro';
+import ErrorState from './ErrorState.astro';
+import { useI18n } from '../i18n';
+const { t } = useI18n(Astro);
+---
+<Base title={t.meta.notFound.title} description={t.meta.notFound.description} noindex>
+  <slot name="head" slot="head" />
+  <ErrorState />
+</Base>

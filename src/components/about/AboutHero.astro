@@ -1,0 +1,99 @@
+---
+import { Image } from 'astro:assets';
+import lab from '../../assets/images/who-hero-lab.png';
+import Button from '../Button.astro';
+import { routes } from '../../config/site';
+import { useI18n } from '../../i18n';
+const { t, href } = useI18n(Astro);
+---
+<section class="about-hero">
+  <Image class="about-hero__media" src={lab} alt="" widths={[960, 1586]} sizes="max(1586px, 110vw)" loading="eager" fetchpriority="high" />
+  <div class="container about-hero__text">
+    <h1 class="text-h1">{t.about.hero.title}</h1>
+    <p class="text-lead">{t.about.hero.lead}</p>
+    <div class="about-hero__actions">
+      <Button to={href(routes.platform)}>{t.about.hero.platform}</Button>
+      <Button to={href(routes.contact)} variant="secondary">{t.common.requestDemo}</Button>
+    </div>
+  </div>
+</section>
+<style is:global>
+  /* Frame 481:3636 sets 75px between the sections of this page. */
+  @media (min-width: 1024px) {
+    body:has(.about-hero) {
+      --page-gap: 75px;
+    }
+  }
+</style>
+<style>
+  .about-hero {
+    position: relative;
+    height: calc(716px + var(--header-height));
+    overflow: hidden;
+    color: var(--about-hero-text);
+  }
+  .about-hero__media {
+    position: absolute;
+    left: 50%;
+    top: calc(var(--header-height) - 80px);
+    width: max(1586px, 110.14vw);
+    max-width: none;
+    transform: translate(-47.04%, -3.73%);
+    filter: blur(5px);
+  }
+  .about-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: rgb(0 0 0 / 20%);
+  }
+  .about-hero__text {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: calc(172px + var(--header-height));
+    text-align: center;
+  }
+  h1,
+  p {
+    max-width: 998px;
+  }
+  p {
+    margin-block: var(--spacing-m) var(--spacing-l);
+  }
+  .about-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--spacing-s);
+  }
+  @media (min-width: 1200px) {
+    /* The approved frame sets this block 25px left of centre. */
+    .about-hero__text:dir(ltr) {
+      left: -25px;
+    }
+  }
+  @media (max-width: 767.98px) {
+    .about-hero::before {
+      background: var(--overlay-scrim);
+    }
+    .about-hero {
+      height: auto;
+      min-height: calc(600px + var(--header-height));
+      display: grid;
+      align-items: center;
+    }
+    .about-hero__media {
+      top: 50%;
+      width: auto;
+      height: 120%;
+      transform: translate(-50%, -50%);
+    }
+    .about-hero__text {
+      padding-block: calc(var(--spacing-3xl) + var(--header-height)) var(--spacing-3xl);
+    }
+  }
+</style>

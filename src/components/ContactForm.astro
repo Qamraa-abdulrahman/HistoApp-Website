@@ -1,0 +1,99 @@
+---
+/** `compact` is the approved Contact Us (495:2902). `stacked` is the earlier version (481:3954), kept for reference. */
+import Button from './Button.astro';
+import FormField from './FormField.astro';
+import { site } from '../config/site';
+import { useI18n } from '../i18n';
+import { en } from '../i18n/en';
+interface Props { layout?: 'stacked' | 'compact' }
+const { layout = 'stacked' } = Astro.props;
+const { t } = useI18n(Astro);
+const c = t.contact;
+const options = (labels: string[], values: string[]) => labels.map((label, i) => ({ label, value: values[i] }));
+---
+<form class:list={['contact-form', `contact-form--${layout}`]} data-contact-form data-endpoint={site.formEndpoint} data-messages={JSON.stringify(c.messages)} novalidate>
+  {layout === 'stacked' ? (
+    <>
+      <FormField name="name" label={c.fields.fullName} autocomplete="name" />
+      <FormField name="phone" type="tel" label={c.fields.phoneLong} autocomplete="tel-national" dial="end" />
+      <FormField name="email" type="email" label={c.fields.emailLong} autocomplete="email" />
+    </>
+  ) : (
+    <>
+      <div class="contact-form__row">
+        <FormField name="firstName" label={c.fields.firstName} autocomplete="given-name" />
+        <FormField name="lastName" label={c.fields.lastName} autocomplete="family-name" inset={13} />
+      </div>
+      <div class="contact-form__row">
+        <FormField name="phone" type="tel" label={c.fields.phone} autocomplete="tel-national" dial="start" />
+        <FormField name="email" type="email" label={c.fields.email} autocomplete="email" inset={11} />
+      </div>
+    </>
+  )}
+  <FormField name="role" type="select" label={c.fields.role} options={options(c.roles, en.contact.roles)} />
+  <FormField name="city" type="select" label={c.fields.city} options={options(c.cities, en.contact.cities)} />
+  <FormField name="message" type="textarea" label={c.fields.message} height={layout === 'stacked' ? 194 : 107} />
+  <div class="contact-form__submit"><Button type="submit" arrow data-submit>{c.submit}</Button></div>
+  <div class="contact-form__status text-body" role="status" data-status hidden></div>
+</form>
+<style>
+  .contact-form {
+    display: grid;
+    gap: 16px;
+  }
+  .contact-form--compact {
+    gap: 21px;
+  }
+  .contact-form__row {
+    display: grid;
+    grid-template-columns: 264fr 261fr;
+    gap: 21px 25px;
+  }
+  .contact-form__submit {
+    display: flex;
+    justify-content: center;
+    margin-top: 14px;
+  }
+  .contact-form--compact .contact-form__submit {
+    margin-top: 9px;
+  }
+  .contact-form :global(textarea) {
+    padding-inline-end: 40px;
+  }
+  .contact-form--compact :global(textarea) {
+    padding-inline-end: 100px;
+  }
+  .contact-form__status {
+    padding: var(--spacing-s);
+    border: 1px solid var(--status-info-border);
+    border-radius: var(--radius-12);
+    background: var(--status-info-background);
+    color: var(--status-info-text);
+  }
+  .contact-form__status :global(a) {
+    font-weight: 700;
+    text-decoration: underline;
+  }
+  .contact-form__status[data-kind='success'] {
+    border-color: var(--status-success-border);
+    background: var(--status-success-background);
+    color: var(--status-success-text);
+  }
+  .contact-form__status[data-kind='error'] {
+    border-color: var(--status-error-border);
+    background: var(--status-error-background);
+    color: var(--status-error-text);
+  }
+  @media (max-width: 479.98px) {
+    .contact-form__row {
+      grid-template-columns: 1fr;
+    }
+    .contact-form__submit :global(.button) {
+      width: 100%;
+    }
+  }
+</style>
+<script>
+  import { initContactForm } from '../scripts/contact-form';
+  document.querySelectorAll<HTMLFormElement>('[data-contact-form]').forEach(initContactForm);
+</script>

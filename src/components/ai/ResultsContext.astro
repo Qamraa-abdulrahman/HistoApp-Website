@@ -1,0 +1,74 @@
+---
+import { Image } from 'astro:assets';
+import results from '../../assets/images/ai-results-context.png';
+import SectionHeading from '../SectionHeading.astro';
+import CheckList from '../CheckList.astro';
+import { useI18n } from '../../i18n';
+const t = useI18n(Astro).t.ai.results;
+---
+<section class="results">
+  <div class="results__media">
+    <Image src={results} alt={t.imageAlt} widths={[709, 1080, 1432]} sizes="(min-width: 1024px) 50vw, 100vw" />
+  </div>
+  <div class="results__text">
+    <SectionHeading
+      eyebrow={t.eyebrow}
+      title={t.title}
+      lead={t.lead}
+      leadWidth={528}
+    />
+    <h3 class="heading text-h4">{t.listTitle}</h3>
+    <CheckList items={t.items} />
+  </div>
+</section>
+<style>
+  .results {
+    display: grid;
+    grid-template-columns: calc(50% - 11px) 1fr;
+    gap: var(--spacing-m);
+    min-height: 752px;
+    margin-block: -4px; /* the image is inset by 4px, so the page gap is measured from it */
+    background: var(--background-page);
+  }
+  .results__media {
+    position: relative;
+    margin-block: 4px;
+  }
+  .results__media :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .results__text {
+    max-width: calc(550px + var(--margin));
+    padding-block: 28px;
+    padding-inline-end: var(--margin);
+  }
+  h3 {
+    margin-block: var(--spacing-l);
+  }
+  @media (max-width: 1023.98px) {
+    .results {
+      grid-template-columns: 1fr;
+      gap: 0;
+      min-height: 0;
+      margin-block: 0;
+    }
+    .results__media {
+      margin: 0;
+    }
+    .results__media :global(img) {
+      position: static;
+      height: auto;
+    }
+    .results__text {
+      max-width: none;
+      padding: var(--spacing-xl) var(--margin) 0;
+    }
+    h3 {
+      margin-block: var(--spacing-m);
+    }
+  }
+</style>

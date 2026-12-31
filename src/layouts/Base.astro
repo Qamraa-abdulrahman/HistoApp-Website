@@ -1,0 +1,57 @@
+---
+import '@fontsource-variable/montserrat/wght.css';
+import '@fontsource-variable/cairo/wght.css';
+import '../styles/global.css';
+import montserrat from '@fontsource-variable/montserrat/files/montserrat-latin-wght-normal.woff2?url';
+import cairo from '@fontsource-variable/cairo/files/cairo-arabic-wght-normal.woff2?url';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../config/site';
+import { localPath, useI18n } from '../i18n';
+
+interface Props {
+  title: string;
+  description: string;
+  /** The first section is a hero that sits directly under the header. */
+  hero?: boolean;
+  noindex?: boolean;
+  bodyClass?: string;
+}
+const { title, description, hero = false, noindex = false, bodyClass } = Astro.props;
+const { lang, dir, t, page, other, alternate } = useI18n(Astro);
+const fullTitle = title.includes(site.name) ? title : `${title} | ${site.name}`;
+// Needs SITE_URL; left out of local builds so no wrong address is published.
+const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang={lang} dir={dir}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    {!noindex && canonical && (
+      <>
+        <link rel="canonical" href={canonical} />
+        <link rel="alternate" hreflang={lang} href={canonical} />
+        <link rel="alternate" hreflang={other} href={new URL(alternate, Astro.site)} />
+        <link rel="alternate" hreflang="x-default" href={new URL(localPath('en', page), Astro.site)} />
+      </>
+    )}
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content={lang === 'ar' ? 'ar_SA' : 'en_US'} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <link rel="icon" type="image/png" href={localPath('en', '/favicon.png')} />
+    <link rel="preload" href={lang === 'ar' ? cairo : montserrat} as="font" type="font/woff2" crossorigin />
+    <slot name="head" />
+  </head>
+  <body class={bodyClass}>
+    <a class="skip-link" href="#main">{t.common.skip}</a>
+    <Header />
+    <main id="main" tabindex="-1" class:list={{ 'has-hero': hero }}><slot /></main>
+    <Footer />
+  </body>
+</html>

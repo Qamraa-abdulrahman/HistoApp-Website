@@ -1,0 +1,18 @@
+---
+/** Shared page body for both contact layouts. `compact` (495:2902) is the approved main page. */
+import Base from '../layouts/Base.astro';
+import SectionHeading from './SectionHeading.astro';
+import ContactSection from './ContactSection.astro';
+import Locations from './Locations.astro';
+import { useI18n } from '../i18n';
+interface Props { layout: 'stacked' | 'compact'; preview?: boolean }
+const { layout, preview = false } = Astro.props;
+const { t } = useI18n(Astro);
+---
+<Base title={preview ? t.meta.contact.titleAlternative : t.meta.contact.title} description={t.meta.contact.description} noindex={preview} bodyClass="contact-page">
+  <div class="container">
+    <SectionHeading as="h1" align="center" title={t.contact.title} lead={t.contact.lead} />
+  </div>
+  <ContactSection {layout} />
+  <Locations weekend={layout === 'stacked'} />
+</Base>

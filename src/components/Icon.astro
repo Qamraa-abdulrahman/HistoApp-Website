@@ -1,0 +1,25 @@
+---
+/** Inlines a Figma-exported SVG from src/assets/icons. Single-colour icons inherit `color`. */
+interface Props {
+  name: string;
+  size?: number;
+  /** Keep the file's own colours instead of currentColor. */
+  original?: boolean;
+}
+const { name, size, original = false } = Astro.props;
+const files = import.meta.glob<string>('../assets/icons/*.svg', { query: '?raw', import: 'default', eager: true });
+const raw = files[`../assets/icons/${name}.svg`];
+if (!raw) throw new Error(`Unknown icon "${name}"`);
+
+let svg = raw
+  .replace(/ preserveAspectRatio="none"/, '')
+  .replace(/ style="[^"]*"/, '')
+  .replace(/ id="(?!clip)[^"]*"/g, '')
+  .replace('<svg', `<svg aria-hidden="true" focusable="false"${/^(arrow|chevron)/.test(name) ? ' class="icon-directional"' : ''}`);
+if (!original) svg = svg.replace(/(fill|stroke)="(#[0-9A-Fa-f]{6}|white)"/g, '$1="currentColor"');
+// Clip ids must stay unique when the same icon appears more than once.
+const uid = Math.random().toString(36).slice(2, 8);
+svg = svg.replace(/id="(clip[^"]*)"/g, `id="$1-${uid}"`).replace(/url\(#(clip[^)]*)\)/g, `url(#$1-${uid})`);
+if (size) svg = svg.replace(/ width="[^"]*" height="[^"]*"/, ` width="${size}" height="${size}"`);
+---
+<Fragment set:html={svg} />

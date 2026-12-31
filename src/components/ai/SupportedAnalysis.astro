@@ -1,0 +1,49 @@
+---
+import SectionHeading from '../SectionHeading.astro';
+import FeatureCard from '../FeatureCard.astro';
+import { useI18n } from '../../i18n';
+const t = useI18n(Astro).t.ai.supported;
+const icons = ['analysis-cells', 'analysis-structure', 'analysis-tissue', 'analysis-biomarker'];
+---
+<section class="supported">
+  <div class="container supported__inner">
+    <SectionHeading eyebrow={t.eyebrow} title={t.title} />
+    <ul>
+      {t.items.map((a, i) => <li><FeatureCard {...a} icon={icons[i]} /></li>)}
+    </ul>
+  </div>
+</section>
+<style>
+  .supported {
+    background: var(--background-page);
+  }
+  .supported__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 456px) minmax(0, 1fr);
+    align-items: start;
+    gap: var(--spacing-3xl);
+  }
+  ul {
+    display: grid;
+    --icon-gap: var(--spacing-s);
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-l) var(--gutter);
+  }
+  @media (max-width: 1199.98px) {
+    .supported__inner {
+      grid-template-columns: 1fr 1.5fr;
+      gap: var(--spacing-3xl);
+    }
+  }
+  @media (max-width: 1023.98px) {
+    .supported__inner {
+      grid-template-columns: 1fr;
+      gap: var(--spacing-l);
+    }
+  }
+  @media (max-width: 479.98px) {
+    ul {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

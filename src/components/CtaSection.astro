@@ -1,0 +1,82 @@
+---
+/** Closing call to action. `split` is the Home version; `center` is used on AI and Who We Are. */
+import SectionHeading from './SectionHeading.astro';
+import Button from './Button.astro';
+import { routes } from '../config/site';
+import { useI18n } from '../i18n';
+interface Props {
+  title: string;
+  lead: string | string[];
+  eyebrow?: string;
+  layout?: 'split' | 'center';
+  /** Vertical padding and text width at desktop, from each Figma frame. */
+  space?: number;
+  width?: number;
+}
+const { title, lead, eyebrow, layout = 'center', space = 96, width = 1056 } = Astro.props;
+const { t, href } = useI18n(Astro);
+---
+<section class:list={['cta', `cta--${layout}`]} style={`--space: ${space}px; --width: ${width}px`}>
+  <div class="cta__inner">
+    {layout === 'split' ? (
+      <>
+        <h2 class="heading text-h2">{title}</h2>
+        <div>
+          <p class="copy text-lead">{lead}</p>
+          <Button to={href(routes.contact)} arrow>{t.common.requestDemo}</Button>
+        </div>
+      </>
+    ) : (
+      <>
+        <SectionHeading align="center" {eyebrow} {title} {lead} />
+        <Button to={href(routes.contact)} arrow>{t.common.requestDemo}</Button>
+      </>
+    )}
+  </div>
+</section>
+<style>
+  .cta {
+    border-radius: var(--radius-16);
+    background: var(--background-brand-soft);
+  }
+  .cta__inner {
+    width: 100%;
+    max-width: calc(var(--width) + 2 * var(--margin));
+    margin-inline: auto;
+    padding: var(--space) var(--margin);
+  }
+  .cta__inner > :global(.button),
+  p {
+    margin-bottom: 0;
+  }
+  .cta--center .cta__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-l);
+  }
+  .cta--split .cta__inner {
+    display: grid;
+    grid-template-columns: 600px 439px;
+    gap: 85px;
+    align-items: start;
+  }
+  .cta--split p {
+    margin-bottom: var(--spacing-l);
+  }
+  @media (max-width: 1199.98px) {
+    .cta--split .cta__inner {
+      grid-template-columns: 1fr 1fr;
+      gap: var(--spacing-xl);
+    }
+  }
+  @media (max-width: 767.98px) {
+    .cta__inner {
+      padding-block: var(--spacing-3xl);
+    }
+    .cta--split .cta__inner {
+      grid-template-columns: 1fr;
+      gap: var(--spacing-m);
+    }
+  }
+</style>

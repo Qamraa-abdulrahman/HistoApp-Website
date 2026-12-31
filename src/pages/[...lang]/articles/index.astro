@@ -1,0 +1,141 @@
+---
+import Base from '../../../layouts/Base.astro';
+import SectionHeading from '../../../components/SectionHeading.astro';
+import ArticleCard from '../../../components/ArticleCard.astro';
+import Button from '../../../components/Button.astro';
+import { getPosts } from '../../../data/articles';
+const filters = ['all', 'article', 'news'] as const;
+const pageSize = 9;
+import { languagePaths, useI18n } from '../../../i18n';
+export const getStaticPaths = languagePaths;
+const { t } = useI18n(Astro);
+const posts = getPosts(Astro);
+---
+<Base title={t.meta.articles.title} description={t.meta.articles.description}>
+  <div class="container">
+    <SectionHeading
+      as="h1"
+      align="center"
+      title={t.articles.title}
+      lead={t.articles.lead}
+      leadWidth={936}
+    />
+  </div>
+  <section class="container listing" aria-label={t.articles.section} data-listing data-shown={t.articles.shown} data-page-size={pageSize}>
+    <div class="listing__tabs text-button" role="group" aria-label={t.articles.filterLabel}>
+      {filters.map((f, i) => <button type="button" data-filter={f} aria-pressed={i === 0 ? 'true' : 'false'}>{t.articles.filters[f]}</button>)}
+    </div>
+    <ul class="listing__grid">
+      {posts.map((post, i) => (
+        <li data-type={post.type} hidden={i >= pageSize}>
+          <ArticleCard {post} eager={i < 3} />
+        </li>
+      ))}
+    </ul>
+    <p class="listing__empty copy text-lead" data-empty hidden>{t.articles.empty}</p>
+    <div class="listing__more" hidden={posts.length <= pageSize}><Button arrow data-more>{t.articles.more}</Button></div>
+    <p class="visually-hidden" role="status" data-status></p>
+  </section>
+</Base>
+<style>
+  .listing__tabs {
+    display: flex;
+  }
+  .listing__tabs button {
+    height: var(--button-height);
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-8);
+    background: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: background-color var(--duration-fast), color var(--duration-fast);
+  }
+  .listing__tabs button:nth-child(1) {
+    width: 120px;
+  }
+  .listing__tabs button:nth-child(2) {
+    width: 152px;
+  }
+  .listing__tabs button:nth-child(3) {
+    width: 169px;
+  }
+  .listing__tabs button:not([aria-pressed='true']):hover {
+    background: var(--action-secondary-background-hover);
+    color: var(--text-link);
+  }
+  .listing__tabs button[aria-pressed='true'] {
+    background: var(--background-brand);
+    color: var(--text-inverse);
+  }
+  .listing__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--gutter);
+    margin-top: var(--spacing-l);
+  }
+  .listing__empty {
+    padding-block: var(--spacing-3xl);
+    text-align: center;
+  }
+  .listing__more {
+    display: flex;
+    justify-content: center;
+    margin-top: var(--spacing-3xl);
+  }
+  @media (min-width: 1200px) {
+    .listing__grid {
+      grid-auto-rows: minmax(559px, auto);
+    }
+  }
+  @media (max-width: 1023.98px) {
+    .listing__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      margin-top: var(--spacing-m);
+    }
+  }
+  @media (max-width: 639.98px) {
+    .listing__tabs button:nth-child(n) {
+      flex: 1;
+      width: auto;
+    }
+    .listing__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+<script>
+  const root = document.querySelector<HTMLElement>('[data-listing]')!;
+  const items = [...root.querySelectorAll<HTMLElement>('[data-type]')];
+  const filters = [...root.querySelectorAll<HTMLButtonElement>('[data-filter]')];
+  const more = root.querySelector<HTMLButtonElement>('[data-more]')!;
+  const empty = root.querySelector<HTMLElement>('[data-empty]')!;
+  const status = root.querySelector<HTMLElement>('[data-status]')!;
+  const pageSize = Number(root.dataset.pageSize);
+  let filter = 'all';
+  let limit = pageSize;
+
+  function render() {
+    const matches = items.filter((i) => filter === 'all' || i.dataset.type === filter);
+    items.forEach((i) => (i.hidden = !matches.slice(0, limit).includes(i)));
+    empty.hidden = matches.length > 0;
+    more.parentElement!.hidden = matches.length <= limit;
+    status.textContent = root.dataset.shown!.replace('{shown}', String(Math.min(limit, matches.length))).replace('{total}', String(matches.length));
+  }
+
+  filters.forEach((button) =>
+    button.addEventListener('click', () => {
+      filter = button.dataset.filter!;
+      limit = pageSize;
+      filters.forEach((f) => f.setAttribute('aria-pressed', String(f === button)));
+      render();
+    }),
+  );
+  more.addEventListener('click', () => {
+    const next = limit;
+    limit += pageSize;
+    render();
+    // Focus moves on to the first new card, because the button may be gone.
+    items.filter((i) => !i.hidden)[next]?.querySelector('a')?.focus();
+  });
+</script>

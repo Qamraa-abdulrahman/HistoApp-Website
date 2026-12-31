@@ -1,0 +1,89 @@
+---
+import SectionHeading from '../SectionHeading.astro';
+import { useI18n } from '../../i18n';
+const t = useI18n(Astro).t.ai.steps;
+---
+<section class="steps">
+  <div class="container steps__inner">
+    <SectionHeading eyebrow={t.eyebrow} title={t.title} />
+    <ol>
+      {t.items.map((s, i) => (
+        <li>
+          <span class="steps__number text-lead" aria-hidden="true">{i + 1}</span>
+          <div>
+            <h3 class="heading text-button">{s.title}</h3>
+            <p class="copy text-body">{s.text}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+<style>
+  .steps {
+    background: var(--background-page);
+  }
+  .steps__inner {
+    display: grid;
+    grid-template-columns: 450px 519px;
+    justify-content: space-between;
+    align-items: start;
+  }
+  li {
+    position: relative;
+    display: flex;
+    gap: var(--spacing-m);
+    min-height: 140px;
+  }
+  li:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    inset-inline-start: 24px;
+    top: 60px;
+    bottom: 6px;
+    width: 4px;
+    border-radius: 4px;
+    background: var(--background-brand-soft);
+  }
+  li:last-child {
+    min-height: 0;
+  }
+  .steps__number {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 52px;
+    height: 54px;
+    border-radius: var(--radius-8);
+    background: var(--background-brand);
+    color: var(--text-inverse);
+  }
+  p {
+    margin-top: var(--spacing-xs);
+  }
+  @media (min-width: 1200px) {
+    ol {
+      width: 519px;
+      justify-self: end;
+    }
+  }
+  @media (max-width: 1199.98px) {
+    .steps__inner {
+      grid-template-columns: 1fr 1.2fr;
+      gap: var(--spacing-xl);
+    }
+  }
+  @media (max-width: 1023.98px) {
+    .steps__inner {
+      grid-template-columns: 1fr;
+      gap: var(--spacing-l);
+    }
+    li {
+      min-height: 0;
+      padding-bottom: var(--spacing-l);
+    }
+    li:last-child {
+      padding-bottom: 0;
+    }
+  }
+</style>

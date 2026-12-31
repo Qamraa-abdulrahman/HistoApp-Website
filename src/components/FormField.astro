@@ -1,0 +1,51 @@
+---
+/** Text, phone, email, select and textarea fields with one validation markup pattern. */
+import Icon from './Icon.astro';
+import { useI18n } from '../i18n';
+interface Props {
+  name: string;
+  label: string;
+  type?: 'text' | 'tel' | 'email' | 'select' | 'textarea';
+  options?: { label: string; value: string }[];
+  autocomplete?: string;
+  /** Position of the +966 dial code. */
+  dial?: 'start' | 'end';
+  /** Textarea height in px. */
+  height?: number;
+  /** Left inset override in px, from the Figma instance. */
+  inset?: number;
+}
+const { name, label, type = 'text', options = [], autocomplete, dial, height, inset } = Astro.props;
+const { lang } = useI18n(Astro);
+const id = `field-${name}`;
+// Phone numbers and email addresses read left to right in both languages.
+const ltr = type === 'tel' || type === 'email';
+// In Arabic the dial code stays on the left, in front of the number.
+const side = dial && (lang === 'ar' ? 'start' : dial);
+const common = {
+  id,
+  name,
+  required: true,
+  class: 'field__control',
+  'aria-describedby': `${id}-error`,
+  style: [height && `height:${height}px`, inset && `padding-inline-start:${inset}px`].filter(Boolean).join(';') || undefined,
+};
+---
+<div class:list={['field', side && `field--dial-${side}`]} data-field={type}>
+  <label class="visually-hidden" for={id}>{label}</label>
+  {type === 'select' ? (
+    <>
+      <select {...common}>
+        <option value="">{label}</option>
+        {options.map((o) => <option value={o.value}>{o.label}</option>)}
+      </select>
+      <span class="field__caret"><Icon name="dropdown" original /></span>
+    </>
+  ) : type === 'textarea' ? (
+    <textarea {...common} placeholder={label} maxlength={2000}></textarea>
+  ) : (
+    <input {...common} type={type} dir={ltr ? 'ltr' : undefined} placeholder={label} {autocomplete} inputmode={type === 'tel' ? 'tel' : undefined} />
+  )}
+  {dial && <span class="field__prefix text-lead" dir="ltr" aria-hidden="true">+966</span>}
+  <p class="field__error text-small" id={`${id}-error`}></p>
+</div>

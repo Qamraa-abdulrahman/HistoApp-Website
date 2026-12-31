@@ -1,0 +1,177 @@
+/* Figma collection "01 — Primitives" (mode: HistoApp-Primitives-Light).
+   Raw values only. Components should consume semantic.css, not this file. */
+:root {
+  /* Brand/Purple */
+  --brand-purple-50: #f8f5fb;
+  --brand-purple-100: #efe9f6;
+  --brand-purple-200: #ddd0eb;
+  --brand-purple-300: #c1abd9;
+  --brand-purple-400: #997dbb;
+  --brand-purple-500: #715095;
+  --brand-purple-600: #5e407f;
+  --brand-purple-700: #4e346a;
+  --brand-purple-800: #402c56;
+  --brand-purple-900: #302141;
+  --brand-purple-950: #20152d;
+  /* Brand/Pink */
+  --brand-pink-50: #fdf5f9;
+  --brand-pink-100: #f9e8f1;
+  --brand-pink-200: #f1d0e2;
+  --brand-pink-300: #e6b0cf;
+  --brand-pink-400: #d690b7;
+  --brand-pink-500: #c674a4;
+  --brand-pink-600: #a64479;
+  --brand-pink-700: #89345f;
+  --brand-pink-800: #702d50;
+  --brand-pink-900: #57263f;
+  --brand-pink-950: #381528;
+  /* Neutral */
+  --neutral-50: #f9f8fa;
+  --neutral-100: #f2eff4;
+  --neutral-200: #e1dbe5;
+  --neutral-300: #bcb3c3;
+  --neutral-400: #887d90;
+  --neutral-500: #675e70;
+  --neutral-600: #51485a;
+  --neutral-700: #443c4d;
+  --neutral-800: #372f40;
+  --neutral-900: #221b2b;
+  --neutral-950: #17121d;
+  /* Success */
+  --success-50: #ecf3f0;
+  --success-100: #d8e7e1;
+  --success-200: #b1cfc2;
+  --success-300: #8ab7a4;
+  --success-400: #64a086;
+  --success-500: #3d8867;
+  --success-600: #167049;
+  --success-700: #115739;
+  --success-800: #0c3e29;
+  --success-900: #072518;
+  --success-950: #051910;
+  /* Warning */
+  --warning-50: #f6f1ea;
+  --warning-100: #ede3d5;
+  --warning-200: #dbc6aa;
+  --warning-300: #c9a980;
+  --warning-400: #b68d55;
+  --warning-500: #a4712b;
+  --warning-600: #925400;
+  --warning-700: #724100;
+  --warning-800: #512f00;
+  --warning-900: #311c00;
+  --warning-950: #201300;
+  /* Error */
+  --error-50: #f9edef;
+  --error-100: #f2dbdf;
+  --error-200: #e6b7c0;
+  --error-300: #d992a0;
+  --error-400: #cc6e81;
+  --error-500: #c04a62;
+  --error-600: #b32642;
+  --error-700: #8b1e33;
+  --error-800: #631525;
+  --error-900: #3c0d16;
+  --error-950: #28080f;
+  /* Info */
+  --info-50: #edf2f7;
+  --info-100: #dae4f0;
+  --info-200: #b5c9e0;
+  --info-300: #90aed1;
+  --info-400: #6c94c2;
+  --info-500: #4779b2;
+  --info-600: #225ea3;
+  --info-700: #1a497f;
+  --info-800: #13345b;
+  --info-900: #0b1f36;
+  --info-950: #081524;
+  /* Support/Purple */
+  --support-purple-50: #faf5ff;
+  --support-purple-100: #f3e8ff;
+  --support-purple-200: #e9d5ff;
+  --support-purple-300: #d8b4fe;
+  --support-purple-400: #c084fc;
+  --support-purple-500: #a855f7;
+  --support-purple-600: #9333ea;
+  --support-purple-700: #7e22ce;
+  --support-purple-800: #6b21a8;
+  --support-purple-900: #581c87;
+  --support-purple-950: #3b0764;
+  /* Support/Teal */
+  --support-teal-50: #f0fdfa;
+  --support-teal-100: #ccfbf1;
+  --support-teal-200: #99f6e4;
+  --support-teal-300: #5eead4;
+  --support-teal-400: #2dd4bf;
+  --support-teal-500: #14b8a6;
+  --support-teal-600: #0d9488;
+  --support-teal-700: #0f766e;
+  --support-teal-800: #115e59;
+  --support-teal-900: #134e4a;
+  --support-teal-950: #042f2e;
+  /* Support/Orange */
+  --support-orange-50: #fff7ed;
+  --support-orange-100: #ffedd5;
+  --support-orange-200: #fed7aa;
+  --support-orange-300: #fdba74;
+  --support-orange-400: #fb923c;
+  --support-orange-500: #f97316;
+  --support-orange-600: #ea580c;
+  --support-orange-700: #c2410c;
+  --support-orange-800: #9a3412;
+  --support-orange-900: #7c2d12;
+  --support-orange-950: #431407;
+  /* Support/Rose */
+  --support-rose-50: #fff1f2;
+  --support-rose-100: #ffe4e6;
+  --support-rose-200: #fecdd3;
+  --support-rose-300: #fda4af;
+  --support-rose-400: #fb7185;
+  --support-rose-500: #f43f5e;
+  --support-rose-600: #e11d48;
+  --support-rose-700: #be123c;
+  --support-rose-800: #9f1239;
+  --support-rose-900: #881337;
+  --support-rose-950: #4c0519;
+  /* Support/Indigo */
+  --support-indigo-50: #eef2ff;
+  --support-indigo-100: #e0e7ff;
+  --support-indigo-200: #c7d2fe;
+  --support-indigo-300: #a5b4fc;
+  --support-indigo-400: #818cf8;
+  --support-indigo-500: #6366f1;
+  --support-indigo-600: #4f46e5;
+  --support-indigo-700: #4338ca;
+  --support-indigo-800: #3730a3;
+  --support-indigo-900: #312e81;
+  --support-indigo-950: #1e1b4b;
+  --neutral-white: #ffffff;
+  --neutral-25: #fcfbfd;
+  --neutral-black: #000000;
+
+  /* Alpha */
+  --alpha-black-4: rgb(0 0 0 / 4%);
+  --alpha-black-8: rgb(0 0 0 / 8%);
+  --alpha-black-12: rgb(0 0 0 / 12%);
+  --alpha-black-16: rgb(0 0 0 / 16%);
+  --alpha-black-24: rgb(0 0 0 / 24%);
+  --alpha-black-40: rgb(0 0 0 / 40%);
+  --alpha-black-56: rgb(0 0 0 / 56%);
+  --alpha-black-72: rgb(0 0 0 / 72%);
+  --alpha-white-8: rgb(255 255 255 / 8%);
+  --alpha-white-16: rgb(255 255 255 / 16%);
+  --alpha-white-24: rgb(255 255 255 / 24%);
+  --alpha-white-40: rgb(255 255 255 / 40%);
+  --alpha-white-64: rgb(255 255 255 / 64%);
+  --alpha-white-88: rgb(255 255 255 / 88%);
+
+  /* Data */
+  --data-1: #0071bc;
+  --data-2: #7ac943;
+  --data-3: #6366f1;
+  --data-4: #14b8a6;
+  --data-5: #f97316;
+  --data-6: #a855f7;
+  --data-7: #f43f5e;
+  --data-8: #0ea5e9;
+}

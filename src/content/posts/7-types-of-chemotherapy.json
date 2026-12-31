@@ -1,0 +1,191 @@
+{
+  "title": {
+    "en": "The Main 7 Types of Chemotherapy",
+    "ar": "الأنواع السبعة الرئيسية للعلاج الكيميائي"
+  },
+  "type": "article",
+  "date": "2025-02-12",
+  "author": null,
+  "sourceUrl": "https://histo-app.com/articles/7-types-of-chemotherapy/",
+  "image": "7-types-of-chemotherapy.webp",
+  "imageAlt": {
+    "en": "Intravenous drip chamber",
+    "ar": "حجرة تنقيط للمحلول الوريدي"
+  },
+  "artStart": 0.4,
+  "blocks": [
+    {
+      "t": "p",
+      "en": "Chemotherapy is a drug treatment that uses powerful chemicals to kill fast-growing cells in your body. Chemo is most often used to treat cancer, since cancer cells grow and multiply much more quickly than most cells in the body.",
+      "ar": "العلاج الكيميائي علاج دوائي يستخدم مواد كيميائية قوية لقتل الخلايا سريعة النمو في الجسم. ويُستخدم غالبًا لعلاج السرطان، لأن الخلايا السرطانية تنمو وتتكاثر أسرع بكثير من معظم خلايا الجسم."
+    },
+    {
+      "t": "p",
+      "en": "Many different chemotherapy drugs are available. Chemotherapy drugs can be used alone or in combination to treat a wide variety of cancers. Although the chemo side effect is brutal and carries a risk, it is an effective way to treat many types of cancer. Some chemotherapy side effects are mild and treatable, while others can cause serious complications.",
+      "ar": "تتوفر أدوية كثيرة للعلاج الكيميائي، ويمكن استخدامها منفردة أو مجتمعة لعلاج مجموعة واسعة من أنواع السرطان. ورغم أن آثاره الجانبية قاسية وينطوي على مخاطر، فإنه وسيلة فعالة لعلاج أنواع كثيرة من السرطان. وبعض هذه الآثار خفيف وقابل للعلاج، بينما قد يسبب بعضها الآخر مضاعفات خطيرة."
+    },
+    {
+      "t": "p",
+      "en": "There are many types of chemotherapy, and we will try to describe them within the main 7 types of chemotherapy",
+      "ar": "هناك أنواع كثيرة من العلاج الكيميائي، وسنحاول وصفها ضمن الأنواع السبعة الرئيسية."
+    },
+    {
+      "t": "h2",
+      "en": "What types of cancer can chemotherapy treat?",
+      "ar": "ما أنواع السرطان التي يمكن للعلاج الكيميائي علاجها؟"
+    },
+    {
+      "t": "p",
+      "en": "There is a wide array of chemotherapy drugs among the main 7 types of chemotherapy available to doctors, categorized based on their mechanisms of action and composition. Each group of drugs operates distinctly to eradicate or reduce cancer cells.",
+      "ar": "تتوفر للأطباء مجموعة واسعة من أدوية العلاج الكيميائي ضمن الأنواع السبعة الرئيسية، وتُصنف بحسب آلية عملها وتركيبها. وتعمل كل مجموعة من الأدوية بطريقة مختلفة للقضاء على الخلايا السرطانية أو تقليلها."
+    },
+    {
+      "t": "p",
+      "en": "Alkylating agents represent one type of chemotherapy drug that disrupts the DNA of cancer cells, inhibiting their ability to reproduce. This class of drugs is the oldest in chemotherapy and is utilized to combat various cancer types, including leukaemia, lymphoma, Hodgkin’s disease, multiple myeloma, sarcoma, breast, lung, and ovarian cancers.",
+      "ar": "تمثل العوامل المؤلكلة أحد أنواع أدوية العلاج الكيميائي التي تعطل الحمض النووي (DNA) للخلايا السرطانية وتمنع قدرتها على التكاثر. وهذه الفئة هي الأقدم في العلاج الكيميائي، وتُستخدم لمكافحة أنواع مختلفة من السرطان، منها اللوكيميا واللمفوما وداء هودجكين والورم النقوي المتعدد والساركوما وسرطانات الثدي والرئة والمبيض."
+    },
+    {
+      "t": "p",
+      "en": "Cyclophosphamide, melphalan, and temozolomide are examples of alkylating agents. However, while these drugs are effective in killing cancer cells, they can potentially harm the bone marrow, increasing the risk of leukaemia in the future. To mitigate this risk, administering the drugs in smaller doses is recommended. Platinum drugs, such as carboplatin, cisplatin, or oxaliplatin, are a subset of alkylating agents with a lower risk of causing leukaemia.",
+      "ar": "من أمثلة العوامل المؤلكلة: سيكلوفوسفاميد وملفلان وتيموزولوميد. ومع أن هذه الأدوية فعالة في قتل الخلايا السرطانية، فإنها قد تضر بنخاع العظم وتزيد خطر الإصابة باللوكيميا مستقبلًا. وللحد من هذا الخطر، يوصى بإعطاء الأدوية بجرعات أصغر. وتُعد أدوية البلاتين، مثل كاربوبلاتين وسيسبلاتين وأوكساليبلاتين، مجموعة فرعية من العوامل المؤلكلة ذات خطر أقل للتسبب في اللوكيميا."
+    },
+    {
+      "t": "p",
+      "en": "The second phase of chemo, known as Consolidation Therapy or “Delayed intensification” therapy, involves administering chemotherapy drugs at higher doses than those given during the initial phase (induction phase). Consolidation regimens combine several chemotherapy drugs to prevent the development of drug resistance in leukaemia cells. The specific combination of drugs and the treatment duration may vary.",
+      "ar": "تتضمن المرحلة الثانية من العلاج الكيميائي، المعروفة بالعلاج التعزيزي أو علاج «التكثيف المؤجل»، إعطاء أدوية العلاج الكيميائي بجرعات أعلى من المرحلة الأولى (مرحلة التحريض). وتجمع أنظمة العلاج التعزيزي بين عدة أدوية لمنع تطور مقاومة الأدوية في خلايا اللوكيميا. وقد تختلف تركيبة الأدوية ومدة العلاج."
+    },
+    {
+      "t": "p",
+      "en": "Before we speak in detail about the main 7 types of chemotherapy, let us talk about the 4 phases of chemotherapy. Please scroll down or check all the services of [Digital Pathology](/#platform).",
+      "ar": "قبل التحدث بالتفصيل عن الأنواع السبعة الرئيسية للعلاج الكيميائي، لنتحدث عن مراحله الأربع. تابع القراءة أو اطلع على جميع خدمات [علم الأمراض الرقمي](/#platform)."
+    },
+    {
+      "t": "img",
+      "src": "4-phases-of-chemotherapy.webp"
+    },
+    {
+      "t": "h2",
+      "en": "What are the 4 phases of chemotherapy?",
+      "ar": "ما المراحل الأربع للعلاج الكيميائي؟"
+    },
+    {
+      "t": "p",
+      "en": "For more information about the main 7 types of chemotherapy, let’s talk first about the requirements of acute lymphoblastic leukaemia (ALL). The requirements of acute lymphoblastic leukaemia (ALL) requires prompt chemotherapy treatment after diagnosis using a pathology scanner. The treatment typically involves several phases, including induction phase therapy, post-remission therapy, consolidation chemotherapy, maintenance phase, and treatment to prevent central nervous system prophylaxis.",
+      "ar": "لمزيد من المعلومات عن الأنواع السبعة الرئيسية للعلاج الكيميائي، لنتحدث أولًا عن متطلبات علاج ابيضاض الدم اللمفاوي الحاد (ALL)، الذي يستلزم علاجًا كيميائيًا سريعًا بعد التشخيص باستخدام ماسح علم الأمراض. ويشمل العلاج عادةً عدة مراحل، منها علاج التحريض، وعلاج ما بعد الهدأة، والعلاج الكيميائي التعزيزي، ومرحلة المداومة، والعلاج الوقائي للجهاز العصبي المركزي."
+    },
+    {
+      "t": "p",
+      "en": "Please remember that the Induction Phase Therapy is the initial stage of treatment. The main goal of induction therapy is to eliminate as many cancer cells as possible to achieve remission.",
+      "ar": "علاج التحريض هو المرحلة الأولى من العلاج، وهدفه الرئيسي القضاء على أكبر عدد ممكن من الخلايا السرطانية للوصول إلى الهدأة."
+    },
+    {
+      "t": "h3",
+      "en": "Postremission Therapy",
+      "ar": "علاج ما بعد الهدأة"
+    },
+    {
+      "t": "p",
+      "en": "“Postremission therapy” refers to all treatments administered to patients after their disease is in complete remission. Some leukemia cells may remain even after remission, so the most effective treatment for all patients necessitates additional intensive postremission therapy.",
+      "ar": "يشير «علاج ما بعد الهدأة» إلى جميع العلاجات التي تُعطى للمرضى بعد وصول المرض إلى الهدأة الكاملة. وقد تبقى بعض خلايا اللوكيميا حتى بعد الهدأة، لذلك يتطلب العلاج الأكثر فعالية لجميع المرضى علاجًا مكثفًا إضافيًا بعد الهدأة."
+    },
+    {
+      "t": "p",
+      "en": "Post-Remission Therapy consists of two phases:",
+      "ar": "يتكون علاج ما بعد الهدأة من مرحلتين:"
+    },
+    {
+      "t": "ol",
+      "items": [
+        {
+          "en": "Consolidation chemotherapy (administered in cycles over 4 to 6 months)",
+          "ar": "العلاج الكيميائي التعزيزي (يُعطى على دورات خلال 4 إلى 6 أشهر)."
+        },
+        {
+          "en": "Maintenance phase therapy (administered for around 2 years for adults and 2-3 years for children).",
+          "ar": "علاج مرحلة المداومة (يُعطى لمدة عامين تقريبًا للبالغين، ومن عامين إلى 3 أعوام للأطفال)."
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "en": "Scroll down for more information about the main 7 types of chemotherapy.",
+      "ar": "تابع القراءة لمزيد من المعلومات عن الأنواع السبعة الرئيسية للعلاج الكيميائي."
+    },
+    {
+      "t": "img",
+      "src": "chemotherapy-treatment-side-effects.webp"
+    },
+    {
+      "t": "h2",
+      "en": "Chemotherapy treatment side effects",
+      "ar": "الآثار الجانبية للعلاج الكيميائي"
+    },
+    {
+      "t": "p",
+      "en": "One of the main points we should study among the points of the subject “the main 7 types of chemotherapy” is the chemo side effects. I understand that the potential side effects of chemotherapy drugs can be quite overwhelming. It’s important to remember that each drug may bring about different side effects, and not every individual will experience every side effect. I encourage you to have an open conversation with your doctor about the specific side effects associated with the drugs you’ll be receiving.",
+      "ar": "من أهم النقاط التي ينبغي دراستها في موضوع «الأنواع السبعة الرئيسية للعلاج الكيميائي» آثاره الجانبية. ونتفهم أن الآثار الجانبية المحتملة لأدوية العلاج الكيميائي قد تكون مرهقة. ومن المهم أن تتذكر أن كل دواء قد يسبب آثارًا مختلفة، وأن المريض لن يعاني بالضرورة من جميع الآثار الجانبية. ونشجعك على التحدث بصراحة مع طبيبك عن الآثار الجانبية المرتبطة بالأدوية التي ستتلقاها."
+    },
+    {
+      "t": "p",
+      "en": "Some common side effects during chemotherapy treatment might include nausea, vomiting, hair loss, and fatigue, among others. It’s important to note that many of these side effects can be managed or prevented, and they often subside after treatment ends.",
+      "ar": "قد تشمل بعض الآثار الجانبية الشائعة أثناء العلاج الكيميائي الغثيان والقيء وتساقط الشعر والإرهاق وغيرها. ومن المهم معرفة أن كثيرًا من هذه الآثار يمكن التحكم فيه أو الوقاية منه، وغالبًا ما يخف بعد انتهاء العلاج."
+    },
+    {
+      "t": "p",
+      "en": "Additionally, chemotherapy drugs can have long-lasting and delayed side effects, which can manifest months or even years after treatment. These late side effects may vary depending on the drug and could include issues such as heart problems, infertility, and nerve damage. It’s okay to express your concerns and ask your doctor about the possibility of experiencing late side effects, as well as the signs and symptoms to watch out for.",
+      "ar": "كما قد تكون لأدوية العلاج الكيميائي آثار جانبية طويلة الأمد ومتأخرة تظهر بعد أشهر أو حتى سنوات من العلاج. وتختلف هذه الآثار بحسب الدواء، وقد تشمل مشكلات في القلب والعقم وتلف الأعصاب. ولا تتردد في التعبير عن مخاوفك وسؤال طبيبك عن احتمال حدوث آثار متأخرة وعن العلامات والأعراض التي ينبغي الانتباه إليها."
+    },
+    {
+      "t": "p",
+      "en": "Remember, you are not alone in this journey, and your healthcare team is here to support you every step of the way.",
+      "ar": "تذكر أنك لست وحدك في هذه الرحلة، وأن فريق الرعاية الصحية موجود لدعمك في كل خطوة."
+    },
+    {
+      "t": "p",
+      "en": "Hope you keep reading our article titled The Main 7 Types of Chemotherapy.",
+      "ar": "نأمل أن تواصل قراءة مقالنا «الأنواع السبعة الرئيسية للعلاج الكيميائي»."
+    },
+    {
+      "t": "img",
+      "src": "histoapp-as-powerful-tool-in-cancer-digital-diagnostics.webp"
+    },
+    {
+      "t": "h2",
+      "en": "Histoapp as Powerful Tool in Cancer Digital Diagnostics",
+      "ar": "HistoApp أداة فعالة في التشخيص الرقمي للسرطان"
+    },
+    {
+      "t": "p",
+      "en": "After we talked about “The Main 7 Types of Chemotherapy” let us talk about the pivotal role that HistoApp plays in revolutionizing digital pathology. In an age of rapid technological advancement, the narrative review titled “Digital Pathology: Transforming Diagnosis in the Digital Age” examines the significant impact of digital pathology in revolutionizing diagnostic methods.",
+      "ar": "بعد أن تحدثنا عن «الأنواع السبعة الرئيسية للعلاج الكيميائي»، لنتحدث عن الدور المحوري الذي يؤديه HistoApp في تطوير علم الأمراض الرقمي. ففي عصر التقدم التقني السريع، تتناول المراجعة السردية بعنوان «علم الأمراض الرقمي: تحوّل التشخيص في العصر الرقمي» الأثر الكبير لعلم الأمراض الرقمي في تطوير أساليب التشخيص."
+    },
+    {
+      "t": "p",
+      "en": "HistoApp is reshaping pathology in Saudi Arabia and the MENA region. The significance of digital pathology lies in its ability to overcome the limitations of conventional practices, representing a substantial advancement in the field. By transitioning from physical glass slides to a digital format, digital pathology, based on whole slide imaging (WSI), facilitates high-resolution digital images, enabling seamless data storage, sharing, and advanced analysis.",
+      "ar": "يعيد HistoApp تشكيل علم الأمراض في المملكة العربية السعودية ومنطقة الشرق الأوسط وشمال أفريقيا. وتكمن أهمية علم الأمراض الرقمي في قدرته على تجاوز قيود الممارسات التقليدية، وهو ما يمثل تقدمًا كبيرًا في هذا المجال. ومن خلال الانتقال من الشرائح الزجاجية إلى الصيغة الرقمية، يوفر علم الأمراض الرقمي القائم على تصوير الشرائح الكاملة (WSI) صورًا رقمية عالية الدقة تتيح حفظ البيانات ومشاركتها وتحليلها المتقدم بسلاسة."
+    },
+    {
+      "t": "p",
+      "en": "This approach provides new opportunities for a comprehensive understanding and interpretation of pathology that surpasses the limitations of physical constraints.",
+      "ar": "يوفر هذا النهج فرصًا جديدة لفهم شامل لعلم الأمراض وتفسيره بما يتجاوز حدود القيود المادية."
+    },
+    {
+      "t": "p",
+      "en": "I hope you enjoyed your journey reading our article “The Main 7 Types of Chemotherapy.”",
+      "ar": "نأمل أن تكون قد استمتعت بقراءة مقالنا «الأنواع السبعة الرئيسية للعلاج الكيميائي»."
+    },
+    {
+      "t": "more",
+      "items": [
+        {
+          "en": "[Cancer Therapy](/articles/artificial-intelligence-in-cancer-therapy/)",
+          "ar": "[علاج السرطان](/articles/artificial-intelligence-in-cancer-therapy/)"
+        },
+        {
+          "en": "[Digital Cancer](/articles/digital-cancer-support-benefits-oncology/)",
+          "ar": "[الدعم الرقمي لمرضى السرطان](/articles/digital-cancer-support-benefits-oncology/)"
+        }
+      ]
+    }
+  ]
+}

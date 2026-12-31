@@ -1,0 +1,95 @@
+---
+import SectionHeading from '../SectionHeading.astro';
+import LogoContainer from '../LogoContainer.astro';
+import { useI18n } from '../../i18n';
+import { partners } from '../../data/partners';
+const t = useI18n(Astro).t.home.network;
+---
+<section class="network">
+  <div class="container">
+    <SectionHeading
+      align="center"
+      eyebrow={t.eyebrow}
+      title={t.title}
+      lead={t.lead}
+      leadWidth={963}
+    />
+  </div>
+  <div class="network__viewport" dir="ltr" data-marquee>
+    <div class="network__strip">
+      <ul>{partners.map((p) => <li><LogoContainer partner={p} /></li>)}</ul>
+      <ul aria-hidden="true">{partners.map((p) => <li><LogoContainer partner={p} /></li>)}</ul>
+    </div>
+  </div>
+  <button type="button" class="network__pause text-small" data-marquee-toggle aria-pressed="false">{t.pause}</button>
+</section>
+<style>
+  .network {
+    position: relative;
+    padding-block: var(--spacing-xl);
+  }
+  .network__viewport {
+    margin-top: var(--spacing-l);
+    overflow: hidden;
+  }
+  .network__strip {
+    --loop: calc(16 * 301px);
+    display: flex;
+    width: max-content;
+    /* The negative delay starts the strip where the approved frame shows it. */
+    animation: marquee 120s linear -41.5s infinite;
+  }
+  .network__viewport:hover .network__strip,
+  .network__viewport.is-paused .network__strip {
+    animation-play-state: paused;
+  }
+  ul {
+    display: flex;
+    gap: 45px;
+    padding-right: 45px;
+  }
+  @keyframes marquee {
+    to {
+      transform: translateX(calc(-1 * var(--loop)));
+    }
+  }
+  /* Keyboard-only control, visible on focus, so the motion can be stopped without a mouse. */
+  .network__pause {
+    position: absolute;
+    inset-inline-end: var(--margin);
+    bottom: 0;
+    padding: var(--spacing-xs) var(--spacing-s);
+    border: 1px solid var(--border-brand);
+    border-radius: var(--radius-8);
+    background: var(--background-page);
+    color: var(--text-brand);
+  }
+  .network__pause:not(:focus-visible) {
+    opacity: 0;
+    pointer-events: none;
+  }
+  @media (max-width: 767.98px) {
+    .network {
+      padding-block: 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .network__strip {
+      animation: none !important;
+    }
+    .network__viewport {
+      overflow-x: auto;
+    }
+    .network__pause {
+      display: none;
+    }
+  }
+</style>
+<script>
+  const viewport = document.querySelector<HTMLElement>('[data-marquee]')!;
+  const button = document.querySelector<HTMLButtonElement>('[data-marquee-toggle]')!;
+  button.addEventListener('click', () => {
+    const paused = viewport.classList.toggle('is-paused');
+    button.setAttribute('aria-pressed', String(paused));
+  });
+</script>

@@ -1,0 +1,354 @@
+---
+/** Figma: "How It Works • Timeline" (579:2668). Six variants become one stateful component. */
+import Icon from './Icon.astro';
+import IconButton from './IconButton.astro';
+import { useI18n } from '../i18n';
+const t = useI18n(Astro).t.home.workflow;
+const icons = ['step-register', 'step-prepare', 'step-scan', 'step-review', 'step-report', 'step-archive'];
+const workflowSteps = t.steps.map((step, i) => ({ ...step, icon: icons[i] }));
+const pad = (n: number) => String(n).padStart(2, '0');
+const total = workflowSteps.length;
+---
+<section class="timeline" id="workflow" aria-labelledby="workflow-title" data-timeline style={`--count: ${total}; --step: 0`}>
+  <div class="timeline__intro">
+    <p class="timeline__eyebrow text-caption">{t.eyebrow}</p>
+    <h2 id="workflow-title" class="text-h2">{t.title}</h2>
+    <p class="timeline__lead text-lead">{t.lead}</p>
+  </div>
+
+  <div class="timeline__stages">
+    <div class="timeline__track" aria-hidden="true"><span></span></div>
+    <ol>
+      {workflowSteps.map((s, i) => (
+        <li>
+          <button type="button" class="stage" data-stage data-state={i === 0 ? 'active' : 'upcoming'} aria-current={i === 0 ? 'step' : undefined} aria-controls="workflow-details">
+            <span class="stage__disc"><Icon name={s.icon} /></span>
+            <span class="stage__number text-caption">{pad(i + 1)}</span>
+            <span class="stage__name text-button">{s.title}</span>
+          </button>
+        </li>
+      ))}
+    </ol>
+  </div>
+
+  <div class="timeline__details" id="workflow-details" data-details>
+    {workflowSteps.map((s, i) => (
+      <div class:list={['panel', { 'is-active': i === 0 }]} data-panel aria-hidden={i === 0 ? undefined : 'true'}>
+        <span class="panel__index text-h1" aria-hidden="true">{pad(i + 1)}</span>
+        <div class="panel__body">
+          <h3 class="text-h4">{s.title}</h3>
+          <p class="text-body">{s.text}</p>
+        </div>
+      </div>
+    ))}
+  </div>
+
+  <div class="timeline__controls">
+    <IconButton icon="chevron-left" label={t.previous} data-prev />
+    <IconButton icon="pause" label={t.pause} data-toggle data-pause={t.pause} data-play={t.play}><span class="play-icon"><Icon name="play" /></span></IconButton>
+    <IconButton icon="chevron-right" label={t.next} data-next />
+    <span class="timeline__count text-small" data-count dir="ltr" aria-hidden="true">01 / {pad(total)}</span>
+  </div>
+</section>
+<style>
+  .timeline {
+    --disc: 72px;
+    --disc-active: 84px;
+    --halo: 100px;
+    width: 100%;
+    max-width: calc(1200px + 2 * var(--margin));
+    margin-inline: auto;
+    padding: 70px var(--margin) 49px;
+    text-align: center;
+    scroll-margin-top: 0;
+  }
+  .timeline__eyebrow {
+    color: var(--text-brand);
+  }
+  /* Letter spacing breaks the joins between Arabic letters. */
+  .timeline__eyebrow:lang(en) {
+    letter-spacing: 0.263em;
+  }
+  h2 {
+    margin-top: var(--spacing-m);
+    color: var(--text-primary);
+  }
+  .timeline__lead {
+    margin-top: var(--heading-gap);
+    color: var(--text-tertiary);
+  }
+
+  /* Stages */
+  .timeline__stages {
+    position: relative;
+    margin-top: 52px;
+  }
+  .timeline__track {
+    position: absolute;
+    top: 52.5px;
+    inset-inline: calc(100% / var(--count) / 2);
+    height: 3px;
+    border-radius: 3px;
+    background: var(--background-brand-soft);
+  }
+  .timeline__track span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--background-brand);
+    transform: scaleX(calc(var(--step) / (var(--count) - 1)));
+    transform-origin: left;
+    transition: transform var(--duration-smart) var(--ease-smart);
+  }
+  .timeline__track span:dir(rtl) {
+    transform-origin: right;
+  }
+  ol {
+    display: grid;
+    grid-template-columns: repeat(var(--count), 1fr);
+  }
+  .stage {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-16);
+    background: none;
+    color: var(--text-tertiary);
+    cursor: pointer;
+    transition: color var(--duration-smart) var(--ease-smart);
+  }
+  .stage__disc {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: var(--halo);
+    height: var(--halo);
+    margin-top: 5px;
+  }
+  .stage__disc::before,
+  .stage__disc::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    transition: transform var(--duration-smart) var(--ease-smart), background-color var(--duration-smart) var(--ease-smart),
+      border-color var(--duration-smart) var(--ease-smart), opacity var(--duration-smart) var(--ease-smart);
+  }
+  .stage__disc::before {
+    inset: 0;
+    background: var(--background-brand-soft);
+    opacity: 0;
+    transform: scale(0.72);
+  }
+  .stage__disc::after {
+    width: var(--disc);
+    height: var(--disc);
+    border: 1px solid var(--border-default);
+    background: var(--background-page);
+  }
+  .stage__disc :global(svg) {
+    position: relative;
+    z-index: 1;
+    transition: transform var(--duration-smart) var(--ease-smart);
+  }
+  .stage__number {
+    margin-top: 12px;
+  }
+  .stage__name {
+    margin-top: 7px;
+  }
+  .stage:hover .stage__disc::after {
+    border-color: var(--border-brand);
+  }
+  .stage[data-state='completed'] {
+    color: var(--text-brand);
+  }
+  .stage[data-state='completed'] .stage__name {
+    color: var(--text-primary);
+  }
+  .stage[data-state='completed'] .stage__disc::after {
+    background: var(--background-surface-subtle);
+    border-color: var(--border-default);
+  }
+  .stage[data-state='active'] {
+    color: var(--text-brand);
+  }
+  .stage[data-state='active'] .stage__disc {
+    color: var(--text-inverse);
+  }
+  .stage[data-state='active'] .stage__disc::before {
+    opacity: 1;
+    transform: none;
+  }
+  .stage[data-state='active'] .stage__disc::after {
+    border-color: var(--background-brand);
+    background: var(--background-brand);
+    transform: scale(calc(84 / 72));
+  }
+  .stage[data-state='active'] .stage__disc :global(svg) {
+    transform: scale(1.125);
+  }
+
+  /* Details. All panels share one grid cell so the card never changes height. */
+  .timeline__details {
+    display: grid;
+    max-width: 840px;
+    min-height: 156px;
+    margin: 41px auto 0;
+    border-radius: var(--radius-20);
+    background: var(--background-brand-subtle);
+    text-align: start;
+  }
+  .panel {
+    grid-area: 1 / 1;
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity var(--duration-smart) var(--ease-smart), transform var(--duration-smart) var(--ease-smart), visibility var(--duration-smart);
+  }
+  .panel.is-active {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+  }
+  .panel__index {
+    display: grid;
+    place-items: center;
+    padding-inline-start: 5px;
+    color: var(--brand-purple-200);
+  }
+  .panel__body {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding-block: 23px;
+    padding-inline: 32px 28px;
+  }
+  .panel__body::before {
+    content: '';
+    position: absolute;
+    inset-inline-start: 0;
+    top: 32px;
+    bottom: 32px;
+    width: 1px;
+    background: var(--brand-purple-200);
+  }
+  h3 {
+    color: var(--text-brand);
+  }
+  .panel__body p {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    margin-top: 4px;
+    color: var(--text-secondary);
+  }
+
+  /* Controls */
+  .timeline__controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 30px;
+    padding-inline-start: 4px;
+  }
+  .timeline__count {
+    width: 68px;
+    color: var(--text-tertiary);
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+  .play-icon {
+    display: none;
+  }
+  [data-toggle][data-paused] > :global(svg) {
+    display: none;
+  }
+  [data-toggle][data-paused] .play-icon {
+    display: block;
+  }
+
+  @media (max-width: 1199.98px) {
+    .stage__name {
+      padding-inline: var(--spacing-2xs);
+      font-size: var(--body-s-size);
+      line-height: var(--body-s-line);
+    }
+  }
+  @media (max-width: 767.98px) {
+    .timeline {
+      --disc: 40px;
+      --halo: 52px;
+      padding-block: var(--spacing-l) 0;
+    }
+    @media (max-width: 359.98px) {
+      .timeline {
+        --disc: 36px;
+        --halo: 46px;
+      }
+      .timeline__track {
+        translate: 0 -3px;
+      }
+    }
+    .timeline__stages {
+      margin-top: var(--spacing-m);
+    }
+    .timeline__track {
+      top: 29px;
+    }
+    .stage {
+      min-height: 84px;
+    }
+    .stage__disc :global(svg) {
+      width: 20px;
+      height: 20px;
+    }
+    .stage__number {
+      margin-top: 4px;
+    }
+    /* Names do not fit six across; the details card shows the current one. */
+    .stage__name {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    .timeline__details {
+      margin-top: var(--spacing-s);
+    }
+    .panel {
+      grid-template-columns: 1fr;
+      align-content: start;
+      padding: var(--spacing-m);
+    }
+    .panel__index {
+      place-items: start;
+      padding-inline-start: 0;
+    }
+    .panel__body {
+      padding: var(--spacing-sm) 0 0;
+    }
+    .panel__body::before {
+      display: none;
+    }
+    .panel__body p {
+      align-items: flex-start;
+      margin-top: var(--spacing-xs);
+    }
+    .timeline__controls {
+      margin-top: var(--spacing-m);
+    }
+  }
+</style>
+<script>
+  import { initTimeline } from '../scripts/timeline';
+  document.querySelectorAll<HTMLElement>('[data-timeline]').forEach(initTimeline);
+</script>

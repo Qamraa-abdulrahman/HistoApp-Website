@@ -1,0 +1,13 @@
+---
+// Static hosts serve this one file for every unknown address, so Arabic addresses are sent on
+// to the Arabic version.
+import NotFoundPage from '../components/NotFoundPage.astro';
+import { localPath } from '../i18n';
+const arabic = localPath('ar', '/');
+const target = localPath('ar', '/404/');
+---
+<NotFoundPage>
+  <script is:inline slot="head" define:vars={{ arabic, target }}>
+    if ((location.pathname + '/').startsWith(arabic) && location.pathname !== target) location.replace(target);
+  </script>
+</NotFoundPage>

@@ -1,0 +1,183 @@
+---
+/** Key Features video. Plays muted and in a loop while the section is on screen. A click opens it
+ *  uncropped and with sound in a dialog.
+ *  public/assets/histoapp-journey.mp4 is the supplied original. The page uses the -web copy:
+ *  same resolution, a third of the size, without the fade from black at the start. */
+import { getImage } from 'astro:assets';
+import poster from '../assets/images/journey-video-poster.png';
+import Icon from './Icon.astro';
+import IconButton from './IconButton.astro';
+import { localPath, useI18n } from '../i18n';
+const t = useI18n(Astro).t.home.features;
+const source = localPath('en', '/assets/histoapp-journey-web.mp4');
+const still = await getImage({ src: poster, width: poster.width, quality: 85 });
+---
+<div class="feature-media" data-feature-media>
+  <video src={source} poster={still.src} width="1920" height="1080" aria-label={t.videoLabel} muted loop playsinline disablepictureinpicture preload="none"></video>
+  <button class="feature-media__open" type="button" aria-label={t.expand} aria-haspopup="dialog" data-open><span><Icon name="expand" size={24} /></span></button>
+  <IconButton icon="pause" label={t.play} data-toggle data-paused data-pause={t.pause} data-play={t.play}><span class="play-icon"><Icon name="play" /></span></IconButton>
+  <dialog class="lightbox" aria-label={t.videoLabel} data-lightbox>
+    <div class="lightbox__frame">
+      <video src={source} poster={still.src} width="1920" height="1080" aria-label={t.videoLabel} controls playsinline preload="none"></video>
+      <button class="lightbox__close" type="button" aria-label={t.close} data-close><Icon name="close" size={24} /></button>
+    </div>
+  </dialog>
+</div>
+<style>
+  .feature-media {
+    position: relative;
+    aspect-ratio: 623 / 544;
+    background: var(--background-brand-soft);
+    overflow: hidden;
+  }
+  /* The 16:9 picture fills the frame and is cropped at the sides, never stretched. */
+  .feature-media > video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .feature-media > :global([data-toggle]) {
+    position: absolute;
+    inset-block-end: var(--spacing-s);
+    inset-inline-end: var(--spacing-s);
+    border-color: transparent;
+    background: rgb(255 255 255 / 0.8);
+  }
+  .feature-media > :global([data-toggle]:hover) {
+    background: var(--background-page);
+  }
+  .feature-media__open {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+  .feature-media__open:focus-visible {
+    outline-offset: -4px;
+  }
+  .feature-media__open span {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 0.8);
+    color: var(--text-brand);
+    opacity: 0;
+    transform: scale(0.9);
+    transition: opacity var(--duration-fast), transform var(--duration-fast);
+  }
+  .feature-media__open:is(:hover, :focus-visible) span {
+    opacity: 1;
+    transform: none;
+  }
+  /* Touch screens have no hover, so a small icon stays in the free corner. */
+  @media (hover: none) {
+    .feature-media__open {
+      place-items: end start;
+      padding: var(--spacing-s);
+    }
+    .feature-media__open span {
+      width: 38px;
+      height: 38px;
+      opacity: 1;
+      transform: none;
+    }
+    .feature-media__open :global(svg) {
+      width: 18px;
+      height: 18px;
+    }
+  }
+
+  /* The dialog covers the screen and is its own backdrop, so a click beside the video lands on it. */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: var(--overlay-scrim);
+    backdrop-filter: blur(6px);
+    opacity: 0;
+    transition: opacity 280ms ease-out, overlay 280ms allow-discrete, display 280ms allow-discrete;
+  }
+  .lightbox::backdrop {
+    background: none;
+  }
+  .lightbox[open] {
+    display: grid;
+    place-items: center;
+    opacity: 1;
+  }
+  .lightbox__frame {
+    position: relative;
+    /* The last value keeps the video and its close button inside a low window, such as a phone on its side. */
+    width: min(960px, 80vw, (100dvh - 128px) * 16 / 9);
+    aspect-ratio: 16 / 9;
+    transform: scale(0.9);
+    transition: transform 280ms ease-out;
+  }
+  .lightbox[open] .lightbox__frame {
+    transform: none;
+  }
+  @starting-style {
+    .lightbox[open] {
+      opacity: 0;
+    }
+    .lightbox[open] .lightbox__frame {
+      transform: scale(0.9);
+    }
+  }
+  .lightbox video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: var(--radius-16);
+    background: #000;
+    object-fit: contain;
+  }
+  .lightbox__close {
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + 8px);
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--background-page);
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: background-color var(--duration-fast);
+  }
+  .lightbox__close:hover {
+    background: var(--action-secondary-background-hover);
+  }
+  .lightbox__close:focus-visible {
+    outline-color: var(--text-inverse);
+  }
+  .play-icon {
+    display: none;
+  }
+  [data-toggle][data-paused] > :global(svg) {
+    display: none;
+  }
+  [data-toggle][data-paused] .play-icon {
+    display: block;
+  }
+</style>
+<script>
+  import { initFeatureVideo } from '../scripts/feature-video';
+  document.querySelectorAll<HTMLElement>('[data-feature-media]').forEach(initFeatureVideo);
+</script>

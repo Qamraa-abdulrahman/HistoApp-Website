@@ -1,0 +1,38 @@
+---
+import SectionHeading from '../SectionHeading.astro';
+import { useI18n } from '../../i18n';
+const t = useI18n(Astro).t.home.connect;
+---
+<section class="container connect">
+  <SectionHeading
+    align="center"
+    eyebrow={t.eyebrow}
+    title={t.title}
+    lead={t.lead}
+    leadWidth={742}
+  />
+  <ul class="text-caption">
+    {t.items.map((item) => <li class="tag">{item}</li>)}
+  </ul>
+</section>
+<style>
+  .connect {
+    padding-block: 40px;
+  }
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 22px;
+    margin-top: 34px;
+  }
+  @media (max-width: 1023.98px) {
+    .connect {
+      padding-block: 0;
+    }
+    ul {
+      gap: var(--spacing-xs);
+      margin-top: var(--spacing-m);
+    }
+  }
+</style>

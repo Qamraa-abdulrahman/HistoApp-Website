@@ -1,0 +1,22 @@
+---
+import Base from '../../layouts/Base.astro';
+import AiHero from '../../components/ai/AiHero.astro';
+import SupportedAnalysis from '../../components/ai/SupportedAnalysis.astro';
+import AnalysisSteps from '../../components/ai/AnalysisSteps.astro';
+import ResultsContext from '../../components/ai/ResultsContext.astro';
+import CtaSection from '../../components/CtaSection.astro';
+import { languagePaths, useI18n } from '../../i18n';
+export const getStaticPaths = languagePaths;
+const { t } = useI18n(Astro);
+---
+<Base title={t.meta.ai.title} description={t.meta.ai.description} hero>
+  <AiHero />
+  <SupportedAnalysis />
+  <AnalysisSteps />
+  <ResultsContext />
+  <CtaSection
+    eyebrow={t.ai.cta.eyebrow}
+    title={t.ai.cta.title}
+    lead={t.ai.cta.lead}
+  />
+</Base>

@@ -1,0 +1,28 @@
+/* Site-wide responsive and preference rules. Breakpoints used everywhere:
+   1200 (desktop grid), 1024 (tablet), 768 (mobile type + spacing), 480. */
+@media (max-width: 1199.98px) {
+  :root {
+    --container: 1040px;
+  }
+}
+/* Section links stop below the header. */
+html {
+  scroll-padding-top: var(--header-height);
+}
+@media (max-width: 479.98px) {
+  .button:not(.button--text) {
+    max-width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

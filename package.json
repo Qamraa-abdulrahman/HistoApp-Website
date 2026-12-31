@@ -1,0 +1,26 @@
+{
+  "name": "histoapp-website",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "test:e2e": "node scripts/qa.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/cairo": "^6.0.0",
+    "@fontsource-variable/montserrat": "^6.0.1",
+    "astro": "^7.5.4",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "pixelmatch": "^8.0.0",
+    "playwright-core": "^1.66.1",
+    "pngjs": "^7.0.0",
+    "typescript": "^6.0.3"
+  }
+}

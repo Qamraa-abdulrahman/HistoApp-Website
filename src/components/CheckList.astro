@@ -1,0 +1,30 @@
+---
+import Icon from './Icon.astro';
+interface Props { items: string[] }
+const { items } = Astro.props;
+---
+<ul class="check-list text-body">
+  {items.map((item) => <li><span class="check-list__icon"><Icon name="check" /></span><span>{item}</span></li>)}
+</ul>
+<style>
+  .check-list {
+    display: grid;
+    gap: var(--spacing-sm);
+    color: var(--text-secondary);
+  }
+  li {
+    display: flex;
+    gap: var(--spacing-s);
+  }
+  .check-list__icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 24px;
+    height: 24px;
+    margin-top: 1px;
+    border-radius: var(--radius-full);
+    background: var(--background-brand-soft);
+    color: var(--icon-brand);
+  }
+</style>

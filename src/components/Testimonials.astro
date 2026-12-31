@@ -1,0 +1,118 @@
+---
+import IconButton from './IconButton.astro';
+import { useI18n } from '../i18n';
+const t = useI18n(Astro).t.home.testimonials;
+const total = t.items.length;
+---
+<section class="container testimonials" data-carousel aria-roledescription="carousel" aria-label={t.label}>
+  <h2 class="heading text-h2">{t.title}</h2>
+  <div class="testimonials__box">
+    <IconButton variant="solid" icon="chevron-left" label={t.previous} data-dir="-1" />
+    <div class="testimonials__slides" data-slides>
+      {t.items.map((item, i) => (
+        <figure class:list={{ 'is-active': i === 0 }} role="group" aria-roledescription="slide" aria-label={t.slide(i + 1, total)} aria-hidden={i ? 'true' : undefined} data-slide>
+          <blockquote class="text-h4">{item.quote}</blockquote>
+          <figcaption>
+            <span class="text-h4">{item.name}</span>
+            <span class="text-body">{item.role}</span>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+    <IconButton variant="solid" icon="chevron-right" label={t.next} data-dir="1" />
+  </div>
+  <button type="button" class="testimonials__toggle text-small" data-toggle data-pause={t.pause} data-play={t.play}>{t.pause}</button>
+</section>
+<style>
+  .testimonials {
+    position: relative;
+    padding-top: var(--spacing-2xl);
+    padding-bottom: 9px;
+  }
+  h2 {
+    text-align: center;
+  }
+  .testimonials__box {
+    display: grid;
+    grid-template: 'prev slides next' auto / auto minmax(0, 924px) auto;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-m);
+    margin-top: var(--spacing-l);
+    padding-inline: var(--spacing-2xl);
+    color: var(--text-primary);
+  }
+  .testimonials__slides {
+    display: grid;
+    grid-area: slides;
+    overflow: hidden;
+    /* Sideways swipes change the slide; vertical ones scroll the page. */
+    touch-action: pan-y pinch-zoom;
+  }
+  /* All slides share one cell, so the height never changes. --from is set by the script. */
+  figure {
+    grid-area: 1 / 1;
+    align-self: center;
+    text-align: center;
+    visibility: hidden;
+    opacity: 0;
+    transform: translateX(calc(var(--from, 1) * 32px));
+    transition: opacity 400ms var(--ease-smart), transform 400ms var(--ease-smart), visibility 400ms;
+  }
+  figure.is-active {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+  }
+  figcaption {
+    display: grid;
+    gap: var(--spacing-2xs);
+    margin-top: var(--spacing-m);
+  }
+  figcaption .text-body {
+    color: var(--text-secondary);
+  }
+  .testimonials__box > :global([data-dir='-1']) {
+    grid-area: prev;
+  }
+  .testimonials__box > :global([data-dir='1']) {
+    grid-area: next;
+  }
+  /* For keyboards and screen readers only: shown on focus, takes no space. */
+  .testimonials__toggle {
+    position: absolute;
+    inset-inline-end: var(--margin);
+    top: 0;
+    padding: var(--spacing-xs) var(--spacing-s);
+    border: 1px solid var(--border-brand);
+    border-radius: var(--radius-8);
+    background: var(--background-page);
+    color: var(--text-brand);
+  }
+  .testimonials__toggle:not(:focus-visible) {
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  @media (max-width: 767.98px) {
+    .testimonials {
+      padding-block: 0;
+    }
+    .testimonials__box {
+      grid-template: 'slides slides' auto 'prev next' auto / 1fr 1fr;
+      margin-top: var(--spacing-m);
+      padding-inline: 0;
+    }
+    .testimonials__box > :global([data-dir='-1']) {
+      justify-self: end;
+    }
+  }
+</style>
+<script>
+  import { initCarousel } from '../scripts/carousel';
+  document.querySelectorAll<HTMLElement>('[data-carousel]').forEach(initCarousel);
+</script>

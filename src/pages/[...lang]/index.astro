@@ -1,0 +1,38 @@
+---
+import Base from '../../layouts/Base.astro';
+import HomeHero from '../../components/home/HomeHero.astro';
+import Intro from '../../components/home/Intro.astro';
+import KeyFeatures from '../../components/home/KeyFeatures.astro';
+import WorkflowTimeline from '../../components/WorkflowTimeline.astro';
+import Capabilities from '../../components/home/Capabilities.astro';
+import Network from '../../components/home/Network.astro';
+import Supports from '../../components/home/Supports.astro';
+import AiAccess from '../../components/home/AiAccess.astro';
+import LatestNews from '../../components/home/LatestNews.astro';
+import Connect from '../../components/home/Connect.astro';
+import Testimonials from '../../components/Testimonials.astro';
+import CtaSection from '../../components/CtaSection.astro';
+import { languagePaths, useI18n } from '../../i18n';
+export const getStaticPaths = languagePaths;
+const { t } = useI18n(Astro);
+---
+<Base title={t.meta.home.title} description={t.meta.home.description} hero>
+  <HomeHero />
+  <Intro />
+  <KeyFeatures />
+  <WorkflowTimeline />
+  <Capabilities />
+  <Supports />
+  <AiAccess />
+  <Connect />
+  <Network />
+  <Testimonials />
+  <LatestNews />
+  <CtaSection
+    layout="split"
+    title={t.home.cta.title}
+    lead={t.home.cta.lead}
+    space={99}
+    width={1248}
+  />
+</Base>

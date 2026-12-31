@@ -1,0 +1,114 @@
+---
+/** Figma: Blog Card (Home). Photo card with text over a gradient. */
+import { Image } from 'astro:assets';
+import Tag from './Tag.astro';
+import { useI18n } from '../i18n';
+import type { Post } from '../data/articles';
+import Icon from './Icon.astro';
+interface Props { post: Post }
+const { post } = Astro.props;
+const { t } = useI18n(Astro);
+---
+<article class="blog-card">
+  <Image class:list={['blog-card__photo', { 'blog-card__photo--banner': post.artStart }]} src={post.image} alt={post.imageAlt} width={Math.min(1201, post.image.width)} />
+  <div class="blog-card__content">
+    <div class="blog-card__meta">
+      <Tag type={post.type} />
+      <span class="blog-card__date text-lead"><span class="blog-card__calendar"><Icon name="calendar-solid" /></span><time datetime={post.date}>{post.displayDate}</time></span>
+    </div>
+    <h3 class="text-button"><a href={post.link}>{post.title}</a></h3>
+    <span class="blog-card__more text-small" aria-hidden="true">{t.home.news.more} <Icon name="arrow-long" /></span>
+  </div>
+</article>
+<style>
+  .blog-card {
+    position: relative;
+    grid-row: span 4;
+    display: grid;
+    grid-template-rows: subgrid;
+    border-radius: var(--radius-16);
+    color: var(--text-inverse);
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .blog-card::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    z-index: 1;
+    height: 300px;
+    background: linear-gradient(to bottom, transparent, var(--neutral-black) 45%);
+    opacity: 0.68;
+    transition: opacity var(--duration-fast);
+  }
+  .blog-card__photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  /* Keeps the banner's printed title, on its left side, out of the frame. */
+  .blog-card__photo--banner {
+    object-position: 100% 50%;
+  }
+  .blog-card__content {
+    grid-row: 2 / span 3;
+    z-index: 2;
+    display: grid;
+    grid-template-rows: subgrid;
+    row-gap: var(--spacing-sm);
+    min-width: 0;
+    padding: 0 21px 32px;
+    padding-inline-start: var(--spacing-l);
+  }
+  h3 {
+    min-height: 2lh;
+  }
+  .blog-card__meta {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-s);
+  }
+  .blog-card__date {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+  }
+  .blog-card__calendar {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+  }
+  /* The whole card is the link target. */
+  a::after {
+    content: '';
+    position: absolute;
+    inset: -600px -100px -100px;
+  }
+  a:focus-visible {
+    outline-color: currentColor;
+  }
+  .blog-card__more {
+    display: flex;
+    margin-top: 3px;
+    align-items: center;
+    gap: var(--spacing-xs);
+  }
+  .blog-card__more :global(svg) {
+    transition: transform var(--duration-fast);
+  }
+  .blog-card:hover::after {
+    opacity: 0.8;
+  }
+  .blog-card:hover .blog-card__more :global(svg) {
+    transform: translateX(4px);
+  }
+  @media (max-width: 767.98px) {
+    .blog-card__content {
+      padding-inline-start: var(--spacing-m);
+      padding-bottom: var(--spacing-m);
+    }
+  }
+</style>
